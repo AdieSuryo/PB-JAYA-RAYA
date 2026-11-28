@@ -3,7 +3,7 @@ import axios from 'axios';
 // Mengambil URL backend dari environment variable Vercel
 const api = axios.create({
   // Jika VITE_API_URL tidak ada (saat lokal), fallback ke localhost:5000 (atau port backend Anda)
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000', 
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5001', 
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',

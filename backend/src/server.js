@@ -21,14 +21,10 @@ const app = express();
 app.use(express.json());
 app.use(
   cors({
-    // Izinkan localhost DAN semua domain yang berakhiran vercel.app
-    origin: function (origin, callback) {
-      if (!origin || origin.includes("localhost") || origin.includes("vercel.app")) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
+    origin: [
+      "http://localhost:5173", // untuk development lokal
+      process.env.FRONTEND_URL, // untuk frontend Vercel (production)
+    ].filter(Boolean), // buang nilai undefined kalau env belum di-set
     credentials: true,
   }),
 );
