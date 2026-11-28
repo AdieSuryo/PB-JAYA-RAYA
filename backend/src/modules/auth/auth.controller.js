@@ -67,9 +67,11 @@ export const logoutController = async (req, res, next) => {
 };
 
 // inisiasi cookies
+const isProd = process.env.NODE_ENV === "production";
+
 const cookieOptions = {
   httpOnly: true,
-  secure: NODE_ENV === "production",
-  sameSite: "lax",
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
   maxAge: COOKIE_MAX_AGE || 24 * 60 * 60 * 1000,
 };
