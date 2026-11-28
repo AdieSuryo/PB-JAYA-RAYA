@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://pb-jaya-raya-ilv2nls4p-pb-jaya-raya3.vercel.app/$1"
+      "destination": "https://pb-jaya-raya-silk.vercel.app/$1"
     }
   ]
 }
