@@ -22,12 +22,13 @@ app.use(express.json());
 app.use(
   cors({
     origin: [
-      "http://localhost:5173", // untuk development lokal
-      process.env.FRONTEND_URL,
-      "https://pb-jaya-raya-v6qv.vercel.app" // untuk frontend Vercel (production)
-    ].filter(Boolean), // buang nilai undefined kalau env belum di-set
+      "http://localhost:5173", 
+      "https://pb-jaya-raya-v6qv-60vemjf4i-pb-jaya-raya2.vercel.app" // Masukkan URL frontend Anda PERSIS seperti di address bar
+    ],
     credentials: true,
-  }),
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
 );
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(process.env.COOKIE_SECRET));

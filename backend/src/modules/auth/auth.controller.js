@@ -10,6 +10,7 @@ export const loginController = async (req, res, next) => {
 
     const result = await login(data);
 
+    // Gunakan cookieOptions yang sudah diperbaiki
     res.cookie("token", result.token, cookieOptions);
 
     // destructure agar token tidak terbawa
@@ -66,10 +67,11 @@ export const logoutController = async (req, res, next) => {
   }
 };
 
-// inisiasi cookies
+// --- INI BAGIAN YANG SAYA PERBAIKI ---
 const cookieOptions = {
   httpOnly: true,
-  secure: NODE_ENV === "production",
-  sameSite: "lax",
+  secure: true,        // Wajib true karena Vercel menggunakan HTTPS
+  sameSite: "none",    // Wajib "none" agar cookie bisa lintas domain (Frontend ke Backend)
   maxAge: COOKIE_MAX_AGE || 24 * 60 * 60 * 1000,
+  path: "/",           // Memastikan cookie tersedia di semua rute
 };
