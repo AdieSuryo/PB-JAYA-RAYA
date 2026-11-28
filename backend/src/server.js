@@ -23,7 +23,8 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173", // untuk development lokal
-      process.env.FRONTEND_URL, // untuk frontend Vercel (production)
+      process.env.FRONTEND_URL,
+      "https://pb-jaya-raya-v6qv.vercel.app" // untuk frontend Vercel (production)
     ].filter(Boolean), // buang nilai undefined kalau env belum di-set
     credentials: true,
   }),
