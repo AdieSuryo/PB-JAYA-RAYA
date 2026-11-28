@@ -1,9 +1,9 @@
 import axios from 'axios';
 
-// Backend menggunakan cookie-based auth (httpOnly cookie),
-// jadi withCredentials WAJIB true agar cookie token terkirim otomatis.
+// Mengambil URL backend dari environment variable Vercel
 const api = axios.create({
-  baseURL: '/api',
+  // Jika VITE_API_URL tidak ada (saat lokal), fallback ke localhost:5000 (atau port backend Anda)
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000', 
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
