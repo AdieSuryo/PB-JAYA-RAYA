@@ -6,8 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/server.js",
-    "seed:sektor": "node src/seed/seedSektor.js",
-    "postinstall": "npx prisma@7 generate --schema=./prisma/schema.prisma"
+    "seed:sektor": "node src/seed/seedSektor.js"
   },
   "keywords": [],
   "author": "",
