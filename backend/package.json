@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/server.js",
     "seed:sektor": "node src/seed/seedSektor.js",
-    "postinstall": "npx prisma@latest generate --schema=./prisma/schema.prisma"
+    "postinstall": "npx prisma@7 generate --schema=./prisma/schema.prisma"
   },
   "keywords": [],
   "author": "",
