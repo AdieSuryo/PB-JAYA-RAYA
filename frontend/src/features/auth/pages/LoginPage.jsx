@@ -7,10 +7,15 @@ export default function LoginPage() {
       {/* Main */}
       <div className="flex justify-center items-center flex-1 px-4 pt-6 pb-2">
         <div className="w-full max-w-6xl flex bg-white rounded-xl border border-gray-200 overflow-hidden">
+          
           {/* Kiri: Ilustrasi/brand (hidden di mobile) */}
           <div className="hidden md:flex flex-col justify-center items-center bg-gray-50 px-12 py-12 border-r border-gray-100 w-1/2">
             <div className="max-w-[417px] flex flex-col items-center gap-4">
-              <img src={logo} alt="PB Jaya Raya" className="h-[70px] w-auto object-contain" />
+              <img
+                src={logo}
+                alt="PB Jaya Raya"
+                className="h-[70px] w-auto object-contain"
+              />
               <p className="text-center text-gray-500 leading-7 text-[14px]">
                 Selamat datang di website resmi PB Jaya Raya. Silakan masuk untuk mengakses sistem administrasi dan manajemen data atlet.
               </p>
@@ -18,9 +23,19 @@ export default function LoginPage() {
           </div>
 
           {/* Kanan: Form login */}
-        <div className="flex flex-col justify-center w-full md:w-1/2 px-6 md:px-[74px] py-10">
-          <div className="flex flex-col gap-10 w-full">
-            <div className="flex flex-col items-center gap-1">
+          <div className="flex flex-col justify-center w-full md:w-1/2 px-6 md:px-[74px] py-10">
+            <div className="flex flex-col gap-8 md:gap-10 w-full">
+              
+              {/* Logo khusus Mobile (fit ke lebar form & tersembunyi di desktop) */}
+              <div className="flex md:hidden justify-center w-full">
+                <img
+                  src={logo}
+                  alt="PB Jaya Raya"
+                  className="h-12 max-w-[200px] w-auto object-contain"
+                />
+              </div>
+
+              <div className="flex flex-col items-center gap-1">
                 <h1 className="text-2xl md:text-[27px] font-semibold text-ink text-center">
                   Login ke Akun Anda
                 </h1>
@@ -32,6 +47,7 @@ export default function LoginPage() {
               <LoginForm />
             </div>
           </div>
+
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Loader2, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import Modal from '../../../components/common/Modal';
+import { controlClass } from '../../../components/common/formStyles';
 
 const MANUAL_ROLES = [
   { value: 'Admin', label: 'Admin' },
@@ -47,7 +48,7 @@ export default function ManualUserModal({ open, onClose, onSubmit }) {
         result ? (
           <button
             onClick={onClose}
-            className="px-9 py-2.5 rounded-full bg-brand text-white font-semibold text-base hover:bg-brand-dark"
+            className="rounded-lg bg-brand px-8 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark"
           >
             Selesai
           </button>
@@ -56,7 +57,7 @@ export default function ManualUserModal({ open, onClose, onSubmit }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-8 py-2.5 rounded-full border border-brand text-brand font-semibold text-base hover:bg-red-50"
+              className="rounded-lg border border-brand/40 px-7 py-2.5 text-sm font-bold text-brand transition hover:bg-brand/5"
             >
               Batal
             </button>
@@ -64,7 +65,7 @@ export default function ManualUserModal({ open, onClose, onSubmit }) {
               type="submit"
               form="manual-user-form"
               disabled={loading}
-              className="flex items-center gap-2 px-9 py-2.5 rounded-full bg-brand text-white font-semibold text-base hover:bg-brand-dark disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-lg bg-brand px-8 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark disabled:opacity-60"
             >
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               Tambah User
@@ -76,7 +77,7 @@ export default function ManualUserModal({ open, onClose, onSubmit }) {
       {result ? (
         <div className="flex flex-col items-center gap-3 py-4 text-center">
           <CheckCircle2 className="w-12 h-12 text-green-600" />
-          <span className="text-base font-semibold text-gray-900">
+          <span className="text-base font-semibold text-ink">
             Akun berhasil dibuat
           </span>
           <span className="text-sm text-muted">
@@ -112,35 +113,35 @@ export default function ManualUserModal({ open, onClose, onSubmit }) {
             </div>
           )}
 
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-semibold text-gray-900">Email</label>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-ink">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Masukkan email"
               required
-              className="w-full px-4 py-3 bg-white rounded-xl border border-gray-500 text-base text-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
+              className={controlClass}
             />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-semibold text-gray-900">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-ink">
               Password
             </label>
-            <div className="flex items-center bg-white rounded-xl border border-gray-500 focus-within:ring-2 focus-within:ring-brand/30 focus-within:border-brand">
+            <div className="flex h-11 items-center rounded-lg border border-brand/25 bg-surface/50 transition focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/15">
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Masukkan password (opsional)"
                 minLength={5}
-                className="w-full bg-transparent px-4 py-3 text-base text-black placeholder:text-gray-400 focus:outline-none"
+                className="h-full w-full bg-transparent px-3.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
-                className="px-4 py-3 text-gray-500"
+                className="px-3.5 text-muted transition hover:text-ink"
                 aria-label={
                   showPassword ? 'Sembunyikan password' : 'Tampilkan password'
                 }
@@ -152,18 +153,18 @@ export default function ManualUserModal({ open, onClose, onSubmit }) {
                 )}
               </button>
             </div>
-            <span className="text-xs text-muted">
+            <span className="text-[11px] text-muted">
               Kosongkan untuk membuat password sementara otomatis. Minimal 5
               karakter.
             </span>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-semibold text-gray-900">Role</label>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-ink">Role</label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full px-4 py-3 bg-white rounded-xl border border-gray-500 text-base text-black focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
+              className={controlClass}
             >
               {MANUAL_ROLES.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -171,7 +172,7 @@ export default function ManualUserModal({ open, onClose, onSubmit }) {
                 </option>
               ))}
             </select>
-            <span className="text-xs text-muted">
+            <span className="text-[11px] text-muted">
               Untuk role Atlet/Pelatih/Official, gunakan tombol “Buat Akun” pada
               baris data personil.
             </span>

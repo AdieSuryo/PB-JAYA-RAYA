@@ -4,7 +4,7 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client-js"
   engineType = "library"
 }
 
@@ -60,89 +60,93 @@ model MUser {
   mustChangePassword Boolean    @default(true)
   passwordChangedAt  DateTime?
 
-  uidAtlet           String?    @unique @db.VarChar(36)
-  uidPelatih         String?    @unique @db.VarChar(36)
-  uidOfficial        String?    @unique @db.VarChar(36)
+  uidAtlet    String? @unique @db.VarChar(36)
+  uidPelatih  String? @unique @db.VarChar(36)
+  uidOfficial String? @unique @db.VarChar(36)
 
-  createdAt          DateTime   @default(now())
-  updatedAt          DateTime   @updatedAt
-  deletedAt          DateTime?
-  createdBy          String     @db.VarChar(36)
-  updatedBy          String     @db.VarChar(36)
-  deletedBy          String?    @db.VarChar(36)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
 
-  atlet              MAtlet?    @relation("UserAtlet", fields: [uidAtlet], references: [uidAtlet])
-  pelatih            MPelatih?  @relation("UserPelatih", fields: [uidPelatih], references: [uidPelatih])
-  official           MOfficial? @relation("UserOfficial", fields: [uidOfficial], references: [uidOfficial])
+  atlet    MAtlet?    @relation("UserAtlet", fields: [uidAtlet], references: [uidAtlet])
+  pelatih  MPelatih?  @relation("UserPelatih", fields: [uidPelatih], references: [uidPelatih])
+  official MOfficial? @relation("UserOfficial", fields: [uidOfficial], references: [uidOfficial])
 }
 
 model MAtlet {
-  uidAtlet            String          @id @default(uuid()) @db.VarChar(36)
-  nik                 String          @db.VarChar(20)
-  idPbsi              String          @db.VarChar(20)
-  namaLengkap         String          @db.VarChar(100)
-  namaIbu             String          @db.VarChar(100)
-  tempatLahir         String          @db.VarChar(100)
-  tanggalLahir        DateTime        @db.Date
-  alamat              String          @db.Text
-  jenisKelamin        JenisKelamin
-  peganganRaket       PeganganRaket
-  provinsi            String          @db.VarChar(100)
-  statusAtlet         StatusAktivitas @default(Aktif)
+  uidAtlet      String          @id @default(uuid()) @db.VarChar(36)
+  nik           String          @db.VarChar(20)
+  idPbsi        String          @db.VarChar(20)
+  namaLengkap   String          @db.VarChar(100)
+  namaIbu       String          @db.VarChar(100)
+  tempatLahir   String          @db.VarChar(100)
+  tanggalLahir  DateTime        @db.Date
+  alamat        String          @db.Text
+  jenisKelamin  JenisKelamin
+  peganganRaket PeganganRaket
+  provinsi      String          @db.VarChar(100)
+  statusAtlet   StatusAktivitas @default(Aktif)
 
-  klubSaatIni         String          @db.VarChar(100)
-  asalKlubSebelumnya  String?         @db.VarChar(100)
-  gabungSatelitPada   DateTime?       @db.Date
-  gabungJayaRayaPada  DateTime?       @db.Date
+  klubSaatIni        String    @db.VarChar(100)
+  asalKlubSebelumnya String?   @db.VarChar(100)
+  gabungSatelitPada  DateTime? @db.Date
+  gabungJayaRayaPada DateTime? @db.Date
 
-  foto                String?         @db.VarChar(255)
-  fileSttbSd          String?         @db.VarChar(255)
-  fileKk              String?         @db.VarChar(255)
-  fileNisnOnline      String?         @db.VarChar(255)
-  fileAkteKelahiran   String?         @db.VarChar(255)
+  foto              String? @db.VarChar(255)
+  fileSttbSd        String? @db.VarChar(255)
+  fileKk            String? @db.VarChar(255)
+  fileNisnOnline    String? @db.VarChar(255)
+  fileAkteKelahiran String? @db.VarChar(255)
 
-  createdAt           DateTime        @default(now())
-  updatedAt           DateTime        @updatedAt
-  deletedAt           DateTime?
-  createdBy           String          @db.VarChar(36)
-  updatedBy           String          @db.VarChar(36)
-  deletedBy           String?         @db.VarChar(36)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
 
-  user                MUser?          @relation("UserAtlet")
+  user MUser? @relation("UserAtlet")
+
+  historiPertandinganList THistoriPertandingan[] @relation("AtletHistoriPertandingan")
+  partnerPertandinganList THistoriPertandingan[] @relation("PartnerHistoriPertandingan")
 }
 
 model MPelatih {
-  uidPelatih                    String          @id @default(uuid()) @db.VarChar(36)
-  nik                           String          @db.VarChar(20)
-  namaLengkap                   String          @db.VarChar(100)
-  jenisKelamin                  JenisKelamin
-  tanggalLahir                  DateTime        @db.Date
-  tahunBergabung                Int
-  kewarganegaraan               String          @db.VarChar(50) @default("Indonesia")
-  pernahMelatihSebelumnya       Boolean         @default(false)
-  klubNegaraSebelumnya          String?         @db.VarChar(100)
-  statusPelatih                 StatusAktivitas @default(Aktif)
+  uidPelatih              String          @id @default(uuid()) @db.VarChar(36)
+  nik                     String          @db.VarChar(20)
+  namaLengkap             String          @db.VarChar(100)
+  jenisKelamin            JenisKelamin
+  tanggalLahir            DateTime        @db.Date
+  tahunBergabung          Int
+  kewarganegaraan         String          @default("Indonesia") @db.VarChar(50)
+  pernahMelatihSebelumnya Boolean         @default(false)
+  klubNegaraSebelumnya    String?         @db.VarChar(100)
+  statusPelatih           StatusAktivitas @default(Aktif)
 
-  foto                          String?         @db.VarChar(255)
-  fileSertifikasiKota           String?         @db.VarChar(255)
-  fileSertifikasiProvinsi       String?         @db.VarChar(255)
-  fileSertifikasiNasional       String?         @db.VarChar(255)
-  fileSertifikasiBwf1           String?         @db.VarChar(255)
-  fileSertifikasiBwf2           String?         @db.VarChar(255)
-  fileSertifikasiSarjanaOlahraga String?        @db.VarChar(255)
-  fileSertifikasiMasterOlahraga String?         @db.VarChar(255)
+  foto                           String? @db.VarChar(255)
+  fileSertifikasiKota            String? @db.VarChar(255)
+  fileSertifikasiProvinsi        String? @db.VarChar(255)
+  fileSertifikasiNasional        String? @db.VarChar(255)
+  fileSertifikasiBwf1            String? @db.VarChar(255)
+  fileSertifikasiBwf2            String? @db.VarChar(255)
+  fileSertifikasiSarjanaOlahraga String? @db.VarChar(255)
+  fileSertifikasiMasterOlahraga  String? @db.VarChar(255)
 
-  createdAt                     DateTime        @default(now())
-  updatedAt                     DateTime        @updatedAt
-  deletedAt                     DateTime?
-  createdBy                     String          @db.VarChar(36)
-  updatedBy                     String          @db.VarChar(36)
-  deletedBy                     String?         @db.VarChar(36)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
 
-  user                          MUser?          @relation("UserPelatih")
+  user MUser? @relation("UserPelatih")
 
-  pelatihSektorList             RPelatihSektor[] @relation("PelatihRPelatihSektor")
-  pelatihJenisList              RPelatihJenis[]  @relation("PelatihRPelatihJenis")
+  pelatihSektorList  RPelatihSektor[]  @relation("PelatihRPelatihSektor")
+  pelatihJenisList   RPelatihJenis[]   @relation("PelatihRPelatihJenis")
+  petugasLaporanList RPetugasLaporan[] @relation("PelatihPetugasLaporan")
 }
 
 model MOfficial {
@@ -156,27 +160,28 @@ model MOfficial {
   statusOfficial StatusAktivitas @default(Aktif)
   foto           String?         @db.VarChar(255)
 
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
-  deletedAt      DateTime?
-  createdBy      String          @db.VarChar(36)
-  updatedBy      String          @db.VarChar(36)
-  deletedBy      String?         @db.VarChar(36)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
 
-  user           MUser?          @relation("UserOfficial")
+  user               MUser?            @relation("UserOfficial")
+  petugasLaporanList RPetugasLaporan[] @relation("OfficialPetugasLaporan")
 }
 
 model MSektor {
-  uidSektor         String           @id @default(uuid()) @db.VarChar(36)
-  namaSektor        String           @db.VarChar(50)
-  kategori          KategoriSektor   @default(Teknik)
+  uidSektor  String         @id @default(uuid()) @db.VarChar(36)
+  namaSektor String         @db.VarChar(50)
+  kategori   KategoriSektor @default(Teknik)
 
-  createdAt         DateTime         @default(now())
-  updatedAt         DateTime         @updatedAt
-  deletedAt         DateTime?
-  createdBy         String           @db.VarChar(36)
-  updatedBy         String           @db.VarChar(36)
-  deletedBy         String?          @db.VarChar(36)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
 
   pelatihSektorList RPelatihSektor[] @relation("SektorRPelatihSektor")
 }
@@ -186,34 +191,213 @@ model RPelatihJenis {
   uidPelatih   String       @db.VarChar(36)
   jenisPelatih JenisPelatih
 
-  startDate    DateTime     @default(now())
-  endDate      DateTime?
+  startDate DateTime  @default(now())
+  endDate   DateTime?
 
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
-  deletedAt    DateTime?
-  createdBy    String       @db.VarChar(36)
-  updatedBy    String       @db.VarChar(36)
-  deletedBy    String?      @db.VarChar(36)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
 
-  pelatih      MPelatih     @relation("PelatihRPelatihJenis", fields: [uidPelatih], references: [uidPelatih])
+  pelatih MPelatih @relation("PelatihRPelatihJenis", fields: [uidPelatih], references: [uidPelatih])
 }
 
 model RPelatihSektor {
-  uidRelasi  String   @id @default(uuid()) @db.VarChar(36)
-  uidPelatih String   @db.VarChar(36)
-  uidSektor  String   @db.VarChar(36)
+  uidRelasi  String @id @default(uuid()) @db.VarChar(36)
+  uidPelatih String @db.VarChar(36)
+  uidSektor  String @db.VarChar(36)
 
-  startDate  DateTime @default(now())
-  endDate    DateTime?
+  startDate DateTime  @default(now())
+  endDate   DateTime?
 
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  deletedAt  DateTime?
-  createdBy  String   @db.VarChar(36)
-  updatedBy  String   @db.VarChar(36)
-  deletedBy  String?  @db.VarChar(36)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
 
-  pelatih    MPelatih @relation("PelatihRPelatihSektor", fields: [uidPelatih], references: [uidPelatih])
-  sektor     MSektor  @relation("SektorRPelatihSektor", fields: [uidSektor], references: [uidSektor])
+  pelatih MPelatih @relation("PelatihRPelatihSektor", fields: [uidPelatih], references: [uidPelatih])
+  sektor  MSektor  @relation("SektorRPelatihSektor", fields: [uidSektor], references: [uidSektor])
+}
+
+// ---------------------------------------------------------------------------
+// Modul Pertandingan
+// ---------------------------------------------------------------------------
+
+enum SektorPertandingan {
+  GTC
+  GRC
+  GTI
+  GRI
+  GPI
+  GTA
+  GRA
+  GPA
+  TTI
+  TRI
+  TPI
+  TTA
+  TRA
+  TPA
+}
+
+enum LevelPertandingan {
+  Nasional
+  Internasional
+}
+
+enum BabakPertandingan {
+  R512
+  R256
+  R128
+  R64
+  R32
+  R16
+  QF
+  SF
+  FINAL
+}
+
+enum HasilBabak {
+  Menang
+  Kalah
+  Walkover
+}
+
+enum KelompokUsia {
+  U13
+  U15
+  U17
+  U19
+  Dewasa
+}
+
+model MPertandingan {
+  uidPertandingan    String            @id @default(uuid())
+  namaPertandingan   String
+  tanggalMulai       DateTime          @db.Date
+  tanggalBerakhir    DateTime          @db.Date
+  levelPertandingan  LevelPertandingan
+  lokasiPertandingan String
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String
+  updatedBy String
+  deletedBy String?
+
+  historiList     THistoriPertandingan[] @relation("PertandinganHistori")
+  petugasLaporan  RPetugasLaporan[]      @relation("PertandinganPetugasLaporan")
+  laporanKegiatan TLaporanKegiatan?      @relation("PertandinganLaporanKegiatan")
+
+  @@index([tanggalMulai])
+  @@index([tanggalBerakhir])
+  @@index([levelPertandingan])
+}
+
+model THistoriPertandingan {
+  uidHistori      String             @id @default(uuid())
+  uidAtlet        String
+  uidPartnerAtlet String?
+  uidPertandingan String
+  sektor          SektorPertandingan
+  kelompokUsia    KelompokUsia
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String
+  updatedBy String
+  deletedBy String?
+
+  atlet        MAtlet               @relation("AtletHistoriPertandingan", fields: [uidAtlet], references: [uidAtlet])
+  partnerAtlet MAtlet?              @relation("PartnerHistoriPertandingan", fields: [uidPartnerAtlet], references: [uidAtlet])
+  pertandingan MPertandingan        @relation("PertandinganHistori", fields: [uidPertandingan], references: [uidPertandingan])
+  babakList    TBabakPertandingan[] @relation("HistoriBabak")
+
+  @@unique([uidPertandingan, uidAtlet, sektor])
+  @@index([uidAtlet])
+  @@index([uidPartnerAtlet])
+  @@index([uidPertandingan])
+  @@index([sektor])
+  @@index([kelompokUsia])
+}
+
+model TBabakPertandingan {
+  uidBabak          String            @id @default(uuid())
+  uidHistori        String
+  babak             BabakPertandingan
+  tanggalBabak      DateTime?         @db.Date
+  namaLawan         String
+  namaPasanganLawan String?
+  asalKlubLawan     String?
+  skorSet1Kita      Int?
+  skorSet1Lawan     Int?
+  skorSet2Kita      Int?
+  skorSet2Lawan     Int?
+  skorSet3Kita      Int?
+  skorSet3Lawan     Int?
+  hasil             HasilBabak
+  catatan           String
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String
+  updatedBy String
+  deletedBy String?
+
+  histori THistoriPertandingan @relation("HistoriBabak", fields: [uidHistori], references: [uidHistori])
+
+  @@unique([uidHistori, babak])
+  @@index([uidHistori])
+}
+
+// ---------------------------------------------------------------------------
+// Modul Laporan Seluruh Pertandingan
+// ---------------------------------------------------------------------------
+
+model RPetugasLaporan {
+  uidPetugasLaporan String  @id @default(uuid()) @db.VarChar(36)
+  uidPertandingan   String  @db.VarChar(36)
+  uidPelatih        String? @db.VarChar(36)
+  uidOfficial       String? @db.VarChar(36)
+
+  nama    String @db.VarChar(100)
+  jabatan String @db.VarChar(50)
+  urutan  Int    @default(0)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
+
+  pertandingan MPertandingan @relation("PertandinganPetugasLaporan", fields: [uidPertandingan], references: [uidPertandingan])
+  pelatih      MPelatih?     @relation("PelatihPetugasLaporan", fields: [uidPelatih], references: [uidPelatih])
+  official     MOfficial?    @relation("OfficialPetugasLaporan", fields: [uidOfficial], references: [uidOfficial])
+
+  @@index([uidPertandingan, urutan])
+  @@index([uidPelatih])
+  @@index([uidOfficial])
+}
+
+model TLaporanKegiatan {
+  uidLaporanKegiatan String @id @default(uuid()) @db.VarChar(36)
+  uidPertandingan    String @unique @db.VarChar(36)
+  kesimpulan         String @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String   @db.VarChar(36)
+  updatedBy String   @db.VarChar(36)
+
+  pertandingan MPertandingan @relation("PertandinganLaporanKegiatan", fields: [uidPertandingan], references: [uidPertandingan])
+
+  @@index([uidPertandingan])
 }

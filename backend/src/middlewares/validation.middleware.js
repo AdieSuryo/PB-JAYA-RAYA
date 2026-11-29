@@ -18,7 +18,19 @@ export const validate = (schema, property = "body") => {
 
       return next(appError("Data yang dikirim tidak valid", 400, errors));
     }
-    req[property] = value;
+
+    // Express 5 mendefinisikan req.query sebagai getter tanpa setter.
+    // Menimpa dengan defineProperty agar hasil validasi Joi tetap dipakai.
+    if (property === "query") {
+      Object.defineProperty(req, "query", {
+        value,
+        writable: true,
+        configurable: true,
+        enumerable: true,
+      });
+    } else {
+      req[property] = value;
+    }
     next();
   };
 };

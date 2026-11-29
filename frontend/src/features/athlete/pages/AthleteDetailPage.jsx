@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Loader2, Pencil } from 'lucide-react';
 import AthleteProfileSummary from '../components/AthleteProfileSummary';
+import MatchHistoryPanel from '../../match-report/components/MatchHistoryPanel';
 import { athleteApi } from '../api/athlete.api';
 import { resolveFileUrl } from '../constants';
 import { useAuth } from '../../../context/AuthContext';
 
 const TABS = [
   { key: 'biodata', label: 'Biodata', enabled: true },
-  { key: 'pertandingan', label: 'Lap Pertandingan', enabled: false },
+  { key: 'pertandingan', label: 'Lap Pertandingan', enabled: true },
   { key: 'tes-fisik', label: 'Hasil Tes Fisik', enabled: false },
   { key: 'ranking', label: 'Ranking', enabled: false },
 ];
@@ -16,6 +17,7 @@ const TABS = [
 export default function AthleteDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const role = user?.role;
   const canManage =
@@ -27,7 +29,9 @@ export default function AthleteDetailPage() {
   const [athlete, setAthlete] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [activeTab, setActiveTab] = useState('biodata');
+  const [activeTab, setActiveTab] = useState(
+    searchParams.get('tab') === 'pertandingan' ? 'pertandingan' : 'biodata',
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -161,6 +165,10 @@ export default function AthleteDetailPage() {
 
       {activeTab === 'biodata' && (
         <AthleteProfileSummary athlete={athlete} getFile={getFile} />
+      )}
+
+      {activeTab === 'pertandingan' && (
+        <MatchHistoryPanel athleteId={athlete.uidAtlet} />
       )}
     </div>
   );

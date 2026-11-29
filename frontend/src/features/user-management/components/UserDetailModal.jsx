@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import Modal from '../../../components/common/Modal';
+import { controlClass } from '../../../components/common/formStyles';
 import Badge from '../../../components/common/Badge';
 import { STATUS_AKUN } from '../../../constants/role';
 
@@ -31,10 +32,10 @@ export default function UserDetailModal({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={!editing}
-          className={`w-full rounded-lg border px-3 py-2 text-[15px] font-medium ${
+          className={`w-full rounded-lg px-3 py-2 text-[15px] font-medium ${
             editing
-              ? 'border-brand text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-brand/20'
-              : 'border-transparent bg-transparent text-gray-900'
+              ? 'border border-brand/25 bg-surface/50 text-ink transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15'
+              : 'border border-transparent bg-transparent text-ink'
           } disabled:cursor-default`}
         />
       ),
@@ -47,7 +48,7 @@ export default function UserDetailModal({
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="w-full rounded-lg border border-brand bg-white px-3 py-2 text-[15px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand/20"
+            className={controlClass}
           >
             <option value={STATUS_AKUN.AKTIF}>Aktif</option>
             <option value={STATUS_AKUN.NONAKTIF}>Nonaktif</option>
@@ -111,14 +112,14 @@ export default function UserDetailModal({
           <>
             <button
               onClick={resetEdit}
-              className="px-6 py-2.5 rounded-full border-2 border-muted text-muted font-semibold text-sm hover:bg-gray-50"
+              className="rounded-lg border border-brand/40 px-7 py-2.5 text-sm font-bold text-brand transition hover:bg-brand/5"
             >
               Batal
             </button>
             <button
               onClick={handleSave}
               disabled={submitting}
-              className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-brand text-white font-semibold text-sm hover:bg-brand-dark disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-lg bg-brand px-8 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark disabled:opacity-60"
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
               Simpan
@@ -128,13 +129,13 @@ export default function UserDetailModal({
           <>
             <button
               onClick={onClose}
-              className="px-6 py-2.5 rounded-full border-2 border-muted text-muted font-semibold text-sm hover:bg-gray-50"
+              className="rounded-lg border border-brand/40 px-7 py-2.5 text-sm font-bold text-brand transition hover:bg-brand/5"
             >
               Batal
             </button>
             <button
               onClick={() => setEditing(true)}
-              className="px-6 py-2.5 rounded-full bg-brand text-white font-semibold text-sm hover:bg-brand-dark"
+              className="rounded-lg bg-brand px-8 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark"
             >
               Edit Akun
             </button>
@@ -153,16 +154,16 @@ export default function UserDetailModal({
           {rows.map((row) => (
             <div
               key={row.label}
-              className="flex flex-col bg-white rounded-lg border border-[#882222] overflow-hidden"
+              className="flex flex-col bg-white rounded-lg border border-line overflow-hidden"
             >
-              <div className="bg-[#f1efef] px-3.5 py-1.5 border-b border-[#882222]">
-                <span className="text-[11px] font-bold underline text-gray-600">
+              <div className="bg-surface px-3.5 py-1.5 border-b border-line">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
                   {row.label}
                 </span>
               </div>
               <div className="px-3.5 py-2.5">
                 {typeof row.value === 'string' ? (
-                  <span className="text-[15px] font-medium text-gray-900">
+                  <span className="text-[15px] font-medium text-ink">
                     {row.value}
                   </span>
                 ) : (

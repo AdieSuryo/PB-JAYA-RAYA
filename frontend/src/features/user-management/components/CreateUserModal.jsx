@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import Modal from '../../../components/common/Modal';
+import { controlClass } from '../../../components/common/formStyles';
 
 export default function CreateUserModal({ open, onClose, user, onSubmit }) {
   const [email, setEmail] = useState('');
@@ -53,7 +54,7 @@ export default function CreateUserModal({ open, onClose, user, onSubmit }) {
         result ? (
           <button
             onClick={onClose}
-            className="px-9 py-2.5 rounded-full bg-[#e11d22] text-white font-semibold text-base hover:bg-red-700"
+            className="rounded-lg bg-brand px-8 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark"
           >
             Selesai
           </button>
@@ -62,7 +63,7 @@ export default function CreateUserModal({ open, onClose, user, onSubmit }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-8 py-2.5 rounded-full border border-[#e11d22] text-[#e11d22] font-semibold text-base hover:bg-red-50"
+              className="rounded-lg border border-brand/40 px-7 py-2.5 text-sm font-bold text-brand transition hover:bg-brand/5"
             >
               Batal
             </button>
@@ -70,7 +71,7 @@ export default function CreateUserModal({ open, onClose, user, onSubmit }) {
               type="submit"
               form="create-user-form"
               disabled={loading}
-              className="flex items-center gap-2 px-9 py-2.5 rounded-full bg-[#e11d22] text-white font-semibold text-base hover:bg-red-700 disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-lg bg-brand px-8 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-brand-dark disabled:opacity-60"
             >
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               Buat Akun
@@ -82,7 +83,7 @@ export default function CreateUserModal({ open, onClose, user, onSubmit }) {
       {result ? (
         <div className="flex flex-col items-center gap-3 py-4 text-center">
           <CheckCircle2 className="w-12 h-12 text-green-600" />
-          <span className="text-base font-semibold text-gray-900">
+          <span className="text-base font-semibold text-ink">
             Akun berhasil dibuat
           </span>
           <span className="text-sm text-muted">
@@ -114,38 +115,38 @@ export default function CreateUserModal({ open, onClose, user, onSubmit }) {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-gray-900">Nama</label>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-bold text-ink">Nama</label>
               <input
                 type="text"
                 value={user.namaLengkap || ''}
                 disabled
-                className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-300 text-base text-gray-900"
+                className={controlClass}
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-sm font-semibold text-gray-900">Role</label>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-bold text-ink">Role</label>
               <input
                 type="text"
                 value={user.role || ''}
                 disabled
-                className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-300 text-base text-gray-900"
+                className={controlClass}
               />
             </div>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-semibold text-gray-900">Email</label>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-bold text-ink">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Masukkan email untuk didaftarkan"
               required
-              className="w-full px-4 py-3 bg-white rounded-xl border border-gray-500 text-base text-black placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
+              className={controlClass}
             />
-            <span className="text-xs text-muted">
+            <span className="text-[11px] text-muted">
               Email ini akan digunakan untuk login dan menerima password
               sementara.
             </span>

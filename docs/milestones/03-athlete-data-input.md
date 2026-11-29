@@ -40,7 +40,7 @@ Membangun antarmuka dan API input data atlet dengan dua jalur: **input manual** 
 
 ### D. Frontend — Detail (`/atlet/:id`)
 - Header atlet + tombol `Edit Profile` (Admin/Manajemen).
-- Tabs: `Biodata` aktif; `Lap Pertandingan`, `Hasil Tes Fisik`, `Ranking` **disabled** (placeholder).
+- Tabs: `Biodata` aktif; `Lap Pertandingan` aktif sejak MS-07; `Hasil Tes Fisik`, `Ranking` **disabled** (placeholder).
 - Panel Verifikasi Dokumen: tautan "Lihat" untuk berkas tersimpan, "Belum ada" untuk berkas kosong.
 - Ringkasan profil memakai `AthleteProfileSummary` — komponen yang sama dengan fase Preview form.
 
@@ -69,7 +69,7 @@ Membangun antarmuka dan API input data atlet dengan dua jalur: **input manual** 
 2. **Relasi sektor atlet dibiarkan** (`RAtletSektor` sudah di-drop dari schema). Endpoint `assign-sektor` tidak dipakai frontend untuk menghindari runtime error.
 3. **Satu endpoint pilihan ganda**: tombol Tambah Atlet membuka modal pilihan manual/Excel.
 4. **Preview sebelum submit** adalah fase di halaman form yang sama (bukan route terpisah) agar state input tidak hilang.
-5. **Tab non-biodata disabled** hingga modul pertandingan/tes/ranking tersedia.
+5. **Tab non-biodata** (`Hasil Tes Fisik`, `Ranking`) disabled hingga modul terkait tersedia. `Lap Pertandingan` diaktifkan pada MS-07.
 6. **ID yang ditampilkan adalah `idPbsi`**, bukan `uidAtlet`.
 7. **Dry-run wajib**: import Excel selalu divalidasi dulu; commit hanya jika tanpa error; penyimpanan atomik via transaksi.
 8. **Parser Excel `exceljs`** (bukan `xlsx`) untuk menghindari paket dengan kerentanan tinggi.

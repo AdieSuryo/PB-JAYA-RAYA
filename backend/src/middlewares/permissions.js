@@ -21,4 +21,25 @@ export const PERMISSIONS = {
 
   "admin:user:manage": { role: ["Admin"] },
   "admin:user:assign-roles": { role: ["Admin", "Manajemen"] },
+
+  // --- COMPETITION & MATCH REPORT ---
+  // `jenis` wajib diisi agar role Pelatih tetap lolos pemeriksaan authorize().
+  "competition:read": {
+    role: ["Admin", "Manajemen", "Pelatih", "Official", "Atlet"],
+    jenis: ["pelatih_teknik", "pelatih_fisik"],
+  },
+  "admin:competition:manage": { role: ["Admin", "Manajemen"] },
+  "match-report:read": {
+    role: ["Admin", "Manajemen", "Pelatih", "Official", "Atlet"],
+    jenis: ["pelatih_teknik", "pelatih_fisik"],
+  },
+  "match-report:manage": {
+    role: ["Admin", "Manajemen", "Pelatih", "Official"],
+    jenis: ["pelatih_teknik", "pelatih_fisik"],
+  },
+  "event-report:read": {
+    role: ["Admin", "Manajemen", "Pelatih", "Official"],
+    jenis: ["pelatih_teknik", "pelatih_fisik"],
+  },
+  "event-report:manage": { role: ["Admin", "Manajemen"] },
 };

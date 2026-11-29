@@ -11,6 +11,9 @@ import officialRoutes from "./modules/official/official.routes.js";
 import pelatihOfficialRoutes from "./modules/pelatih-official/pelatih-official.routes.js";
 import sektorRoutes from "./modules/sektor/sektor.routes.js";
 import userRoutes from "./modules/user-management/user-management.routes.js";
+import competitionRoutes from "./modules/competition/competition.routes.js";
+import matchReportRoutes from "./modules/match-report/match-report.routes.js";
+import eventReportRoutes from "./modules/event-report/event-report.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 
 dotenv.config();
@@ -41,6 +44,9 @@ app.use("/coach", coachRoutes);
 app.use("/official", officialRoutes);
 app.use("/pelatih-official", pelatihOfficialRoutes);
 app.use("/sektor", sektorRoutes);
+app.use("/competition", competitionRoutes);
+app.use("/match-report", matchReportRoutes);
+app.use("/event-report", eventReportRoutes);
 
 // error handler
 app.use(errorHandler);

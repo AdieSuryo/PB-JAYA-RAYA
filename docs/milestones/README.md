@@ -14,6 +14,8 @@ Dokumen ini mencatat urutan rencana pengembangan modul aplikasi **PB Jaya Raya**
 | `MS-04` | **Bulk Import Excel (Pelatih, Official)** | ✅ Completed | [`docs/milestones/04-pelatih-official-completed.md`](./04-pelatih-official-completed.md) |
 | `MS-05` | **Manajemen Sektor, Penjadwalan & Latihan** | 🔄 In Progress (Manajemen Sektor selesai; Penjadwalan & Latihan belum) | [`docs/milestones/04-pelatih-official-completed.md`](./04-pelatih-official-completed.md) |
 | `MS-06` | **Modul Data Master Frontend (Pelatih, Official)** | ✅ Completed | [`docs/milestones/04-pelatih-official-completed.md`](./04-pelatih-official-completed.md) |
+| `MS-07` | **Master Pertandingan & Laporan Pertandingan** | ✅ Completed | [`docs/milestones/07-match-report.md`](./07-match-report.md) |
+| `MS-08` | **Laporan Seluruh Pertandingan (Cetak A4)** | ✅ Completed | [`docs/milestones/08-event-report.md`](./08-event-report.md) |
 
 ---
 
