@@ -55,9 +55,9 @@ export const NAV_SECTIONS = [
       },
       {
         label: 'Laporan Seluruh Pertandingan',
-        path: '/laporan-pertandingan',
+        path: '/laporan-kegiatan',
         icon: FileBarChart,
-        roles: [ROLES.ADMIN, ROLES.MANAJEMEN],
+        roles: [ROLES.ADMIN, ROLES.MANAJEMEN, ROLES.PELATIH, ROLES.OFFICIAL],
       },
       {
         label: 'Ranking',

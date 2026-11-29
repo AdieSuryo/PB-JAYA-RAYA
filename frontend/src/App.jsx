@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import AdminLayout from './layouts/AdminLayout';
@@ -13,7 +13,22 @@ import CoachFormPage from './features/coach-official/pages/CoachFormPage';
 import CoachDetailPage from './features/coach-official/pages/CoachDetailPage';
 import OfficialFormPage from './features/coach-official/pages/OfficialFormPage';
 import OfficialDetailPage from './features/coach-official/pages/OfficialDetailPage';
+import CompetitionListPage from './features/competition/pages/CompetitionListPage';
+import MatchReportListPage from './features/match-report/pages/MatchReportListPage';
+import MatchReportDetailPage from './features/match-report/pages/MatchReportDetailPage';
+import MatchReportFormPage from './features/match-report/pages/MatchReportFormPage';
+import MatchRoundFormPage from './features/match-report/pages/MatchRoundFormPage';
+import EventReportListPage from './features/event-report/pages/EventReportListPage';
+import EventReportEditorPage from './features/event-report/pages/EventReportEditorPage';
+import EventReportPrintPage from './features/event-report/pages/EventReportPrintPage';
 import NotFoundPage from './pages/NotFoundPage';
+
+function OldEventReportRedirect() {
+  const { uidPertandingan } = useParams();
+  return (
+    <Navigate to={`/laporan-kegiatan/${uidPertandingan}`} replace />
+  );
+}
 
 function App() {
   return (
@@ -42,6 +57,40 @@ function App() {
               }
             />
             <Route path="/atlet/:id" element={<AthleteDetailPage />} />
+            <Route
+              path="/atlet/:athleteId/laporan/tambah"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <MatchReportFormPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/atlet/:athleteId/laporan/:uidHistori"
+              element={<MatchReportDetailPage />}
+            />
+            <Route
+              path="/atlet/:athleteId/laporan/:uidHistori/babak/tambah"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <MatchRoundFormPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/atlet/:athleteId/laporan/:uidHistori/babak/:uidBabak/edit"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <MatchRoundFormPage />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/atlet/:id/edit"
               element={
@@ -99,7 +148,87 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/pertandingan"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <CompetitionListPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/laporan-kegiatan"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <EventReportListPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/laporan-kegiatan/:uidPertandingan"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <EventReportEditorPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/laporan-pertandingan"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <MatchReportListPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/laporan-pertandingan/:uidHistori"
+              element={<MatchReportDetailPage />}
+            />
+            <Route
+              path="/laporan-pertandingan/:uidHistori/babak/tambah"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <MatchRoundFormPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/laporan-pertandingan/:uidHistori/babak/:uidBabak/edit"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <MatchRoundFormPage />
+                </ProtectedRoute>
+              }
+            />
           </Route>
+
+          {/* Halaman cetak tanpa layout admin */}
+          <Route
+            path="/laporan-kegiatan/:uidPertandingan/cetak"
+            element={
+              <ProtectedRoute
+                allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+              >
+                <EventReportPrintPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/pertandingan/:uidPertandingan/cetak"
+            element={<OldEventReportRedirect />}
+          />
 
           {/* Fallback */}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

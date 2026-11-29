@@ -74,7 +74,7 @@ function OverviewCard({ athlete, foto }) {
   const isAktif =
     !athlete.statusAtlet || athlete.statusAtlet.toLowerCase() === "aktif";
 
-  const clubs = [athlete.klubSaatIni, athlete.asalKlubSebelumnya]
+  const clubs = [athlete.klubSaatIni]
     .filter(Boolean)
     .join(", ");
 

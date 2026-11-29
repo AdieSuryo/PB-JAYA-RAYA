@@ -31,6 +31,15 @@ Setiap modul di backend disusun secara terisolasi di bawah direktori `src/module
   - Gunakan *Named Exports* untuk fungsi service, repository, dan controller.
   - Gunakan *Default Export* untuk Express Router di file `routes.js`.
 
+### Bahasa Penamaan
+
+- Folder teknis, path API, fungsi, dan variabel backend menggunakan bahasa Inggris.
+- Route frontend dan label UI menggunakan bahasa Indonesia.
+- Model Prisma dan field domain menggunakan istilah Indonesia yang sudah berlaku
+  dengan prefix `M`, `R`, atau `T`.
+- Nama field response mengikuti field Prisma; jangan membuat mapping hanya demi
+  perbedaan bahasa.
+
 ---
 
 ## 3. Konvensi Database & Prisma Schema
@@ -38,6 +47,7 @@ Setiap modul di backend disusun secara terisolasi di bawah direktori `src/module
 ### Penamaan Model
 - **Tabel Master**: Diawali dengan prefix `M` dan menggunakan `PascalCase` (contoh: `MUser`, `MAtlet`, `MPelatih`, `MOfficial`, `MSektor`).
 - **Tabel Relasi / Histori**: Diawali dengan prefix `R` dan menggunakan `PascalCase` (contoh: `RPelatihJenis`, `RPelatihSektor`, `RAtletSektor`).
+- **Tabel Transaksi**: Diawali dengan prefix `T` dan menggunakan `PascalCase` (contoh: `THistoriPertandingan`, `TBabakPertandingan`).
 
 ### Standard Kolom & Primary Key
 - **Primary Key**: Menggunakan UUID v4 dalam format `VarChar(36)` dengan penamaan `uid<NamaEntity>` (contoh: `uidUser`, `uidAtlet`).
@@ -127,5 +137,5 @@ Setiap modul di backend disusun secara terisolasi di bawah direktori `src/module
 
 ### Pengambilan Data
 - **Server-Side**: Pencarian, filter, dan pagination dikirim sebagai query params; frontend tidak memfilter dataset besar di memori.
-- **Kontrak Response**: `{ status, message, data, meta, summary }`.
+- **Kontrak Response**: `{ success, message, data }`. Data daftar menaruh `data`, `meta`, dan `summary` di dalam properti `data`.
 - **Lapisan Pemanggilan**: Komponen tidak memanggil Axios langsung; gunakan modul `api/` milik fitur.
