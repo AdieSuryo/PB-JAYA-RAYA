@@ -204,10 +204,11 @@ export default function PhysicalTestReportPage() {
         <button
           type="button"
           onClick={() => navigate('/tes-fisik')}
+          aria-label="Kembali ke Tes Fisik"
           className="physical-report-back"
         >
           <ArrowLeft size={16} />
-          Kembali ke Tes Fisik
+          <span className="hidden sm:inline">Kembali ke Tes Fisik</span>
         </button>
 
         <div className="physical-report-heading">
@@ -218,10 +219,11 @@ export default function PhysicalTestReportPage() {
           <button
             type="button"
             onClick={() => window.print()}
+            aria-label="Cetak / Simpan PDF"
             className="physical-report-print"
           >
             <Printer size={15} />
-            Cetak / Simpan PDF
+            <span className="hidden sm:inline">Cetak / Simpan PDF</span>
           </button>
         </div>
 
@@ -266,10 +268,11 @@ export default function PhysicalTestReportPage() {
           <button
             type="button"
             onClick={() => setShowAdvanced((value) => !value)}
+            aria-label="Filter Lanjutan"
             className="physical-report-advanced-toggle"
           >
             <SlidersHorizontal size={14} />
-            Filter Lanjutan
+            <span className="hidden sm:inline">Filter Lanjutan</span>
           </button>
         </div>
 
@@ -335,7 +338,7 @@ export default function PhysicalTestReportPage() {
             </div>
           </header>
 
-          <div className="physical-report-table-wrap">
+          <div className="physical-report-table-wrap hidden md:block">
             <table className="physical-report-table">
               <thead>
                 <tr>
@@ -395,6 +398,91 @@ export default function PhysicalTestReportPage() {
                 )}
               </tbody>
             </table>
+          </div>
+
+          <div className="no-print mt-4 grid grid-cols-1 gap-3 md:hidden">
+            {filteredRows.length > 0 ? (
+              filteredRows.map((row) => (
+                <div
+                  key={row.uidAtlet}
+                  className="rounded-xl border border-line bg-white p-4"
+                >
+                  <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
+                    <div>
+                      <p className="font-bold text-ink">
+                        {row.namaLengkap || '-'}
+                      </p>
+                      <p className="text-xs text-muted">{row.idPbsi || '-'}</p>
+                    </div>
+                    <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-muted">
+                      {row.usia} tahun
+                    </span>
+                  </div>
+                  <div className="mt-3 space-y-3">
+                    {[
+                      {
+                        judul: 'VO2 Max',
+                        items: [
+                          ['Beep', row.beep],
+                          ['Yo-Yo', row.yoyo],
+                          ['Cooper', row.cooper],
+                        ],
+                      },
+                      {
+                        judul: 'Vertical Jump',
+                        items: [
+                          ['Percobaan 1', row.verticalJump1],
+                          ['Percobaan 2', row.verticalJump2],
+                        ],
+                      },
+                      {
+                        judul: 'Sit Up / Push Up / Back Up',
+                        items: [
+                          ['Sit Up', row.sitUp],
+                          ['Push Up', row.pushUp],
+                          ['Back Up', row.backUp],
+                        ],
+                      },
+                      {
+                        judul: 'Agility',
+                        items: [
+                          ['Kanan', row.agilityKanan],
+                          ['Kiri', row.agilityKiri],
+                          ['Bebas', row.agilityBebas],
+                        ],
+                      },
+                      {
+                        judul: 'Sprint',
+                        items: [
+                          ['Percobaan 1', row.sprint1],
+                          ['Percobaan 2', row.sprint2],
+                        ],
+                      },
+                    ].map((group) => (
+                      <div key={group.judul} className="border-t border-line pt-3 first:border-0 first:pt-0">
+                        <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-muted">
+                          {group.judul}
+                        </p>
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                          {group.items.map(([label, value]) => (
+                            <div key={label}>
+                              <span className="block text-muted">{label}</span>
+                              <span className="font-semibold text-ink">
+                                {value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="rounded-xl border border-dashed border-line bg-white px-4 py-8 text-center text-sm text-muted">
+                Tidak ada data laporan yang ditemukan.
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -258,7 +258,8 @@ export default function StandardManager({ tests }) {
           Belum ada standar penilaian pada filter ini.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-line bg-white">
+        <>
+          <div className="hidden overflow-x-auto rounded-xl border border-line bg-white md:block">
           <table className="w-full text-sm">
             <thead className="bg-surface text-left text-xs uppercase tracking-wide text-muted">
               <tr>
@@ -337,6 +338,89 @@ export default function StandardManager({ tests }) {
             </tbody>
           </table>
         </div>
+
+        <div className="grid grid-cols-1 gap-3 md:hidden">
+          {rows.map((row) => (
+            <div
+              key={row.uidStandarTes}
+              className="rounded-xl border border-line bg-white p-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-semibold text-ink">
+                    {row.jenisTes?.nama || '-'}
+                  </p>
+                  {row.subTes && (
+                    <p className="text-xs text-muted">{row.subTes.nama}</p>
+                  )}
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${
+                    row.aktif
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'bg-gray-100 text-gray-600'
+                  }`}
+                >
+                  {row.aktif ? 'Aktif' : 'Nonaktif'}
+                </span>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                <div>
+                  <span className="block text-muted">Jenis Kelamin</span>
+                  <span className="font-semibold text-ink">
+                    {row.jenisKelamin === 'L' ? 'Putra' : 'Putri'}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-muted">Usia</span>
+                  <span className="font-semibold text-ink">
+                    {row.usiaMin}-{row.usiaMax}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-muted">Versi</span>
+                  <span className="font-semibold text-ink">{row.versi}</span>
+                </div>
+                <div>
+                  <span className="block text-muted">Tingkat</span>
+                  <span className="font-semibold text-ink">
+                    {(row.ambang || []).length} tingkat
+                  </span>
+                </div>
+                <div className="col-span-2">
+                  <span className="block text-muted">Berlaku</span>
+                  <span className="font-semibold text-ink">
+                    {formatTanggal(row.berlakuMulai)}
+                    {row.berlakuSampai
+                      ? ` - ${formatTanggal(row.berlakuSampai)}`
+                      : ' -'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
+                <button
+                  type="button"
+                  onClick={() => openEdit(row)}
+                  aria-label="Ubah standar"
+                  className="rounded border border-line p-1.5 text-muted hover:bg-surface"
+                >
+                  <Pencil className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDeleting(row)}
+                  aria-label="Hapus standar"
+                  className="rounded border border-line p-1.5 text-red-600 hover:bg-red-50"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+        </>
       )}
 
       {!loading && meta.totalItems > PAGE_SIZE && (
@@ -647,7 +731,7 @@ export default function StandardManager({ tests }) {
                       }))
                     }
                     aria-label="Hapus tingkat"
-                    className="self-center rounded border border-line p-2 text-red-600 hover:bg-red-50"
+                    className="col-span-2 justify-self-end rounded border border-line p-2 text-red-600 hover:bg-red-50 sm:col-span-1"
                   >
                     <X className="w-4 h-4" />
                   </button>

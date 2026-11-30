@@ -270,10 +270,11 @@ export default function PhysicalTestHistoryPanel({ athleteId }) {
         <button
           type="button"
           onClick={() => setSelectedPeriodUid(null)}
+          aria-label="Kembali ke daftar periode"
           className="flex items-center gap-1 self-start text-sm font-semibold text-brand hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
-          Kembali
+          <span className="hidden sm:inline">Kembali</span>
         </button>
 
         <div className="rounded-2xl border border-line bg-white p-5">

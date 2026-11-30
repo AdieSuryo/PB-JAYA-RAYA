@@ -102,11 +102,11 @@ export default function PeriodFormModal({
           <span className="block mb-2 text-sm font-semibold text-ink">
             Periode
           </span>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-2 sm:gap-3">
             {PERIODE_OPTIONS.map((periode) => (
               <label
                 key={periode}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg border text-sm font-semibold cursor-pointer transition ${
+                className={`flex min-w-[100px] flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-semibold cursor-pointer transition sm:px-4 ${
                   Number(form.periode) === periode
                     ? 'border-brand bg-brand/5 text-brand'
                     : 'border-line text-ink hover:bg-surface'
@@ -135,11 +135,11 @@ export default function PeriodFormModal({
           <span className="block mb-2 text-sm font-semibold text-ink">
             Jenis Kelamin
           </span>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-2 sm:gap-3">
             {GENDER_OPTIONS.map((option) => (
               <label
                 key={option.value}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg border text-sm font-semibold cursor-pointer transition ${
+                className={`flex min-w-[120px] flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-semibold cursor-pointer transition sm:px-4 ${
                   form.jenisKelamin === option.value
                     ? 'border-brand bg-brand/5 text-brand'
                     : 'border-line text-ink hover:bg-surface'

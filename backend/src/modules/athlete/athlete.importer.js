@@ -17,7 +17,6 @@ export const ATHLETE_EXCEL_COLUMNS = [
   "asalKlubSebelumnya",
   "gabungSatelitPada",
   "gabungJayaRayaPada",
-  "statusAtlet",
 ];
 
 export const REQUIRED_COLUMNS = [
@@ -48,8 +47,7 @@ const SAMPLE_ROW = {
   klubSaatIni: "PB Jaya Raya",
   asalKlubSebelumnya: "",
   gabungSatelitPada: "",
-  gabungJayaRayaPada: "2020-01-01",
-  statusAtlet: "Aktif",
+  gabungJayaRayaPada: 2020,
 };
 
 // Normalisasi header: buang spasi/underscore, lowercase
@@ -93,6 +91,32 @@ const parseDate = (value) => {
 const toIsoDate = (date) => {
   if (!date) return null;
   return date.toISOString().slice(0, 10);
+};
+
+// Tahun bergabung: terima angka tahun (2020), string 4 digit, tanggal penuh
+// lama (2020-01-01 / 01-01-2020), atau serial number Excel. Kembalikan number
+// untuk divalidasi Joi; NaN menandakan nilai tidak bisa diparsing.
+const parseYear = (value) => {
+  if (value === null || value === undefined || value === "") return null;
+
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? NaN : value.getFullYear();
+  }
+
+  if (typeof value === "number") {
+    // Angka 4 digit dianggap tahun; biar Joi yang menolak bila di luar rentang.
+    if (Number.isInteger(value) && value >= 1000 && value <= 9999) {
+      return value;
+    }
+    const date = excelSerialToDate(value);
+    return Number.isNaN(date.getTime()) ? NaN : date.getUTCFullYear();
+  }
+
+  const text = String(value).trim();
+  if (/^\d{4}$/.test(text)) return Number(text);
+
+  const date = parseDate(text);
+  return date && !Number.isNaN(date.getTime()) ? date.getFullYear() : NaN;
 };
 
 // Ambil nilai sel, prioritaskan text untuk sel formula
@@ -183,11 +207,8 @@ export const validateImportRows = (rows) => {
       asalKlubSebelumnya: row.asalKlubSebelumnya
         ? String(row.asalKlubSebelumnya).trim()
         : null,
-      gabungSatelitPada: toIsoDate(parseDate(row.gabungSatelitPada)),
-      gabungJayaRayaPada: toIsoDate(parseDate(row.gabungJayaRayaPada)),
-      statusAtlet: row.statusAtlet
-        ? String(row.statusAtlet).trim()
-        : "Aktif",
+      gabungSatelitPada: parseYear(row.gabungSatelitPada),
+      gabungJayaRayaPada: parseYear(row.gabungJayaRayaPada),
     };
 
     const { error, value } = createAtletSchema.validate(payload, {
@@ -252,12 +273,13 @@ export const generateAthleteTemplate = async () => {
   guide.getCell("A1").font = { bold: true, size: 13 };
   guide.getCell("A3").value = `Kolom wajib: ${REQUIRED_COLUMNS.join(", ")}.`;
   guide.getCell("A4").value =
-    "Kolom opsional: asalKlubSebelumnya, gabungSatelitPada, gabungJayaRayaPada, statusAtlet.";
+    "Kolom opsional: asalKlubSebelumnya, gabungSatelitPada, gabungJayaRayaPada.";
   guide.getCell("A5").value =
-    "Format tanggal: YYYY-MM-DD (contoh 2005-01-31).";
+    "Format tanggal lahir: YYYY-MM-DD (contoh 2005-01-31).";
   guide.getCell("A6").value =
     "jenisKelamin: L atau P. peganganRaket: Kanan atau Kiri.";
-  guide.getCell("A7").value = "statusAtlet: Aktif atau Nonaktif (default Aktif).";
+  guide.getCell("A7").value =
+    "Kolom gabungSatelitPada & gabungJayaRayaPada: isi tahun 4 digit (contoh 2020). Kolom tanggal penuh lama tetap diterima, diambil tahunnya.";
   guide.getCell("A8").value =
     "Hapus baris contoh di sheet Data Atlet sebelum melakukan import.";
   guide.getColumn(1).width = 90;

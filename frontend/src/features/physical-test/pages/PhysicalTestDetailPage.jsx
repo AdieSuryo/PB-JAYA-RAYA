@@ -1,17 +1,17 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   CalendarDays,
   ClipboardList,
   Loader2,
   Users,
-} from 'lucide-react';
-import { useAuth } from '../../../context/AuthContext';
-import { ROLES } from '../../../constants/role';
-import { physicalTestApi } from '../api/physical-test.api';
-import { GENDER_LABEL, formatTanggal } from '../constants';
-import TestInputModal from '../components/TestInputModal';
+} from "lucide-react";
+import { useAuth } from "../../../context/AuthContext";
+import { ROLES } from "../../../constants/role";
+import { physicalTestApi } from "../api/physical-test.api";
+import { GENDER_LABEL, formatTanggal } from "../constants";
+import TestInputModal from "../components/TestInputModal";
 
 export default function PhysicalTestDetailPage() {
   const { uidPeriodeTes } = useParams();
@@ -28,7 +28,7 @@ export default function PhysicalTestDetailPage() {
   const [tests, setTests] = useState([]);
   const [athletes, setAthletes] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [modalTest, setModalTest] = useState(null);
   const [modalAthlete, setModalAthlete] = useState(null);
 
@@ -47,7 +47,7 @@ export default function PhysicalTestDetailPage() {
 
     (async () => {
       setLoading(true);
-      setError('');
+      setError("");
       try {
         const [periodData, testsData, athleteData] = await Promise.all([
           loadPeriod(),
@@ -61,7 +61,7 @@ export default function PhysicalTestDetailPage() {
       } catch (err) {
         if (!cancelled) {
           setError(
-            err.response?.data?.message || 'Gagal memuat detail periode tes.',
+            err.response?.data?.message || "Gagal memuat detail periode tes.",
           );
         }
       } finally {
@@ -101,15 +101,16 @@ export default function PhysicalTestDetailPage() {
     return (
       <div className="bg-surface px-4 md:px-6 py-6">
         <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error || 'Periode tes tidak ditemukan.'}
+          {error || "Periode tes tidak ditemukan."}
         </div>
         <button
           type="button"
-          onClick={() => navigate('/tes-fisik')}
+          onClick={() => navigate("/tes-fisik")}
+          aria-label="Kembali ke Tes Fisik"
           className="mt-4 flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
-          Kembali ke Tes Fisik
+          <span className="hidden sm:inline">Kembali ke Tes Fisik</span>
         </button>
       </div>
     );
@@ -119,11 +120,12 @@ export default function PhysicalTestDetailPage() {
     <div className="w-full flex flex-col gap-6 bg-surface px-4 md:px-6 py-6">
       <button
         type="button"
-        onClick={() => navigate('/tes-fisik')}
+        onClick={() => navigate("/tes-fisik")}
+        aria-label="Kembali ke Tes Fisik"
         className="flex items-center gap-1 self-start text-sm font-semibold text-brand hover:underline"
       >
         <ArrowLeft className="w-4 h-4" />
-        Kembali
+        <span className="hidden sm:inline">Kembali</span>
       </button>
 
       <div className="rounded-xl border border-line bg-white p-5">
@@ -166,30 +168,53 @@ export default function PhysicalTestDetailPage() {
               canInput && (!test.butuhSubTes || subTestsAktif.length > 0);
 
             return (
-              <button
-                key={test.uidJenisTes}
-                type="button"
-                disabled={!bisaDiinput}
-                onClick={() => openInput(test)}
-                className="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 text-left transition hover:border-brand/40 hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="text-sm font-bold text-ink">
-                      {test.nama}
-                    </span>
-                    <p className="text-xs text-muted mt-1">{test.satuan}</p>
-                  </div>
-                  <ClipboardList className="w-5 h-5 text-brand" />
-                </div>
+ <button
+  key={test.uidJenisTes}
+  type="button"
+  disabled={!bisaDiinput}
+  onClick={() => openInput(test)}
+  className="group relative flex h-full min-h-[136px] flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-4.5 text-left shadow-xs transition-all duration-200 enabled:hover:-translate-y-0.5 enabled:hover:border-brand/50 enabled:hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:bg-surface/50 disabled:opacity-60"
+>
+  {/* Header: Ikon dengan soft tint, Judul tegas, & Pill satuan yang kalem */}
+  <div className="flex items-start justify-between gap-3">
+    <div className="min-w-0 space-y-1.5">
+      <h3 className="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-ink transition-colors group-enabled:group-hover:text-brand">
+        {test.nama}
+      </h3>
 
-                {test.butuhSubTes && (
-                  <p className="text-xs text-muted">
-                    {subTestsAktif.map((subTest) => subTest.nama).join(' • ') ||
-                      'Belum ada sub tes aktif'}
-                  </p>
-                )}
-              </button>
+      <div className="flex items-center gap-1.5">
+        <span className="inline-flex items-center rounded-md bg-surface px-2 py-0.5 text-[11px] font-medium text-muted ring-1 ring-inset ring-line/80">
+          {test.satuan ? `Satuan: ${test.satuan}` : 'Tanpa satuan'}
+        </span>
+      </div>
+    </div>
+
+    <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-brand/8 text-brand ring-1 ring-inset ring-brand/15 transition-all duration-200 group-enabled:group-hover:scale-105 group-enabled:group-hover:bg-brand group-enabled:group-hover:text-white group-disabled:bg-surface group-disabled:text-muted group-disabled:ring-line">
+      <ClipboardList className="h-4 w-4" />
+    </div>
+  </div>
+
+  {/* Footer: Tata letak seragam untuk semua jenis tes */}
+  <div className="flex items-center justify-between gap-3 border-t border-line/60 pt-3 text-xs">
+    <span className="truncate font-medium text-ink/70">
+      {test.butuhSubTes
+        ? subTestsAktif.length > 0
+          ? `${subTestsAktif.length} sub-tes • ${subTestsAktif.map((s) => s.nama).join(', ')}`
+          : 'Belum ada sub-tes aktif'
+        : bisaDiinput
+          ? 'Input hasil tes'
+          : 'Tidak tersedia'}
+    </span>
+
+    <span
+      aria-hidden="true"
+      className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-surface text-[11px] font-semibold text-muted transition-all duration-200 group-enabled:group-hover:translate-x-0.5 group-enabled:group-hover:bg-brand/10 group-enabled:group-hover:text-brand"
+    >
+      →
+    </span>
+  </div>
+</button>
+
             );
           })}
         </div>

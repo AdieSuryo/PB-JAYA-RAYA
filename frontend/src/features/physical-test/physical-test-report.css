@@ -1,8 +1,14 @@
 .physical-report-page {
   min-height: 100vh;
-  padding: 24px;
+  padding: 16px;
   background: #f4f6f9;
   color: #111827;
+}
+
+@media (min-width: 768px) {
+  .physical-report-page {
+    padding: 24px;
+  }
 }
 
 .physical-report-toolbar {
@@ -39,9 +45,15 @@
 }
 
 .physical-report-heading h1 {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 800;
   color: #111827;
+}
+
+@media (min-width: 640px) {
+  .physical-report-heading h1 {
+    font-size: 22px;
+  }
 }
 
 .physical-report-heading p {
@@ -53,8 +65,9 @@
 .physical-report-print {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 10px;
   border-radius: 8px;
   border: none;
   background: #dc142c;
@@ -62,6 +75,12 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .physical-report-print {
+    padding: 10px 18px;
+  }
 }
 
 .physical-report-print:hover {
@@ -78,14 +97,21 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 260px;
-  max-width: 360px;
+  flex: 1 1 100%;
+  max-width: none;
   padding: 0 12px;
   height: 42px;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   background: #ffffff;
   color: #6b7280;
+}
+
+@media (min-width: 768px) {
+  .physical-report-search {
+    flex: 1 1 260px;
+    max-width: 360px;
+  }
 }
 
 .physical-report-search input {
@@ -99,7 +125,15 @@
 
 .physical-report-select {
   position: relative;
-  min-width: 200px;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .physical-report-select {
+    width: auto;
+    min-width: 200px;
+  }
 }
 
 .physical-report-select select {
@@ -126,9 +160,11 @@
 .physical-report-advanced-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   height: 42px;
-  padding: 0 16px;
+  padding: 0 12px;
+  align-self: flex-end;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   background: #ffffff;
@@ -138,15 +174,21 @@
   cursor: pointer;
 }
 
+@media (min-width: 640px) {
+  .physical-report-advanced-toggle {
+    padding: 0 16px;
+    align-self: auto;
+  }
+}
+
 .physical-report-advanced-toggle:hover {
   border-color: #dc142c;
 }
 
 .physical-report-advanced {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   padding: 14px;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
@@ -164,7 +206,7 @@
 
 .physical-report-advanced input {
   height: 38px;
-  width: 180px;
+  width: 100%;
   padding: 0 10px;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
@@ -173,6 +215,7 @@
 }
 
 .physical-report-advanced button {
+  grid-column: 1 / -1;
   height: 38px;
   padding: 0 14px;
   border: 1px solid #dc142c;
@@ -182,6 +225,22 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .physical-report-advanced {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .physical-report-advanced input {
+    width: 180px;
+  }
+
+  .physical-report-advanced button {
+    grid-column: auto;
+  }
 }
 
 .physical-report-count {
@@ -213,10 +272,16 @@
 .physical-report-sheet {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 28px;
+  padding: 16px;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   background: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .physical-report-sheet {
+    padding: 28px;
+  }
 }
 
 .physical-report-doc-header {
@@ -247,7 +312,13 @@
 .physical-report-doc-meta p {
   font-size: 12px;
   color: #4b5563;
-  text-align: right;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .physical-report-doc-meta p {
+    text-align: right;
+  }
 }
 
 .physical-report-table-wrap {
@@ -357,6 +428,7 @@
   }
 
   .physical-report-table-wrap {
+    display: block !important;
     overflow: visible;
   }
 

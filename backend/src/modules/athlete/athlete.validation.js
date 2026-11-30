@@ -6,6 +6,25 @@ const pegangan_raket = ["Kanan", "Kiri"];
 // sinkron dengan enum StatusAktivitas di schema Prisma
 const status_atlet = ["Aktif", "Nonaktif"];
 
+// Tahun bergabung: 4 digit, 1900..tahun berjalan+1.
+const MIN_YEAR = 1900;
+const MAX_YEAR = new Date().getFullYear() + 1;
+const yearMessages = {
+  "number.base": "{#label} harus berupa tahun (4 digit)",
+  "number.integer": "{#label} harus berupa tahun bulat",
+  "number.min": `{#label} minimal ${MIN_YEAR}`,
+  "number.max": `{#label} maksimal ${MAX_YEAR}`,
+};
+const yearField = (label) =>
+  Joi.number()
+    .integer()
+    .min(MIN_YEAR)
+    .max(MAX_YEAR)
+    .allow(null, "")
+    .optional()
+    .messages({ ...yearMessages, "any.only": yearMessages["number.base"] })
+    .label(label);
+
 export const createAtletSchema = Joi.object({
   nik: Joi.string().max(20).required().messages({
     "string.max": "NIK maksimal 20 karakter",
@@ -59,12 +78,8 @@ export const createAtletSchema = Joi.object({
   asalKlubSebelumnya: Joi.string().max(100).allow(null, "").optional().messages({
     "string.max": "Asal klub sebelumnya maksimal 100 karakter",
   }),
-  gabungSatelitPada: Joi.date().iso().allow(null, "").optional().messages({
-    "date.base": "Tanggal gabung satelit harus format tanggal (YYYY-MM-DD)",
-  }),
-  gabungJayaRayaPada: Joi.date().iso().allow(null, "").optional().messages({
-    "date.base": "Tanggal gabung Jaya Raya harus format tanggal (YYYY-MM-DD)",
-  }),
+  gabungSatelitPada: yearField("Tahun gabung satelit"),
+  gabungJayaRayaPada: yearField("Tahun gabung Jaya Raya"),
   statusAtlet: Joi.string()
     .valid(...status_atlet)
     .optional()
@@ -94,8 +109,8 @@ export const updateAtletSchema = Joi.object({
   provinsi: Joi.string().max(100).optional(),
   klubSaatIni: Joi.string().max(100).optional(),
   asalKlubSebelumnya: Joi.string().max(100).allow(null, "").optional(),
-  gabungSatelitPada: Joi.date().iso().allow(null, "").optional(),
-  gabungJayaRayaPada: Joi.date().iso().allow(null, "").optional(),
+  gabungSatelitPada: yearField("Tahun gabung satelit"),
+  gabungJayaRayaPada: yearField("Tahun gabung Jaya Raya"),
   statusAtlet: Joi.string()
     .valid(...status_atlet)
     .optional(),

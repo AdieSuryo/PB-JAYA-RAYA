@@ -103,8 +103,8 @@ model MAtlet {
 
   klubSaatIni        String    @db.VarChar(100)
   asalKlubSebelumnya String?   @db.VarChar(100)
-  gabungSatelitPada  DateTime? @db.Date
-  gabungJayaRayaPada DateTime? @db.Date
+  gabungSatelitPada  Int?      @db.Integer
+  gabungJayaRayaPada Int?      @db.Integer
 
   foto              String? @db.VarChar(255)
   fileSttbSd        String? @db.VarChar(255)

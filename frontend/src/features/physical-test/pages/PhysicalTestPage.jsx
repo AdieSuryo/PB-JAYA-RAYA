@@ -129,29 +129,32 @@ export default function PhysicalTestPage() {
           <button
             type="button"
             onClick={() => navigate('/tes-fisik/laporan')}
-            className="flex items-center gap-2 px-4 py-2.5 rounded border border-line bg-white text-sm font-semibold text-ink hover:bg-surface"
+            aria-label="Laporan Tes Fisik"
+            className="flex items-center gap-2 rounded border border-line bg-white px-3 py-2.5 text-sm font-semibold text-ink hover:bg-surface sm:px-4"
           >
             <FileBarChart className="w-4 h-4" />
-            Laporan Tes Fisik
+            <span className="hidden sm:inline">Laporan Tes Fisik</span>
           </button>
           {canManageStandard && (
             <button
               type="button"
               onClick={() => navigate("/tes-fisik/pengaturan")}
-              className="flex items-center gap-2 px-4 py-2.5 rounded border border-line bg-white text-sm font-semibold text-ink hover:bg-surface"
+              aria-label="Standar & Jenis Tes"
+              className="flex items-center gap-2 rounded border border-line bg-white px-3 py-2.5 text-sm font-semibold text-ink hover:bg-surface sm:px-4"
             >
               <Settings className="w-4 h-4" />
-              Standar & Jenis Tes
+              <span className="hidden sm:inline">Standar & Jenis Tes</span>
             </button>
           )}
           {canManagePeriod && (
             <button
               type="button"
               onClick={openCreate}
-              className="flex items-center gap-2 px-4 py-2.5 rounded bg-brand text-white text-sm font-bold hover:bg-brand-dark"
+              aria-label="Daftarkan Periode"
+              className="flex items-center gap-2 rounded bg-brand px-3 py-2.5 text-sm font-bold text-white hover:bg-brand-dark sm:px-4"
             >
               <Plus className="w-4 h-4" />
-              Daftarkan Periode
+              <span className="hidden sm:inline">Daftarkan Periode</span>
             </button>
           )}
         </div>
@@ -170,7 +173,7 @@ export default function PhysicalTestPage() {
             setPage(1);
             setTahun(event.target.value);
           }}
-          className={`${controlClass} md:max-w-44`}
+          className={`${controlClass} w-full md:w-auto md:max-w-44`}
         >
           <option value="">Semua Tahun</option>
           {YEAR_OPTIONS.map((year) => (
@@ -186,7 +189,7 @@ export default function PhysicalTestPage() {
             setPage(1);
             setJenisKelamin(event.target.value);
           }}
-          className={`${controlClass} md:max-w-44`}
+          className={`${controlClass} w-full md:w-auto md:max-w-44`}
         >
           <option value="">Semua Jenis Kelamin</option>
           {GENDER_OPTIONS.map((option) => (

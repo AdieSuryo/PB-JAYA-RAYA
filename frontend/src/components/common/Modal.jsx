@@ -14,9 +14,13 @@ export default function Modal({ open, onClose, title, children, footer }) {
       />
 
       {/* Modal card */}
-      <div className="relative z-10 w-full max-w-2xl bg-white rounded-2xl border border-gray-100 shadow-xl">
+      <div
+        role="dialog"
+        aria-modal="true"
+        className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-2xl flex-col overflow-y-auto overscroll-contain rounded-2xl border border-gray-100 bg-white shadow-xl"
+      >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-5 py-4 sm:px-6 sm:pt-5">
           <span className="text-lg font-bold text-gray-900">{title}</span>
           <button
             onClick={onClose}
@@ -28,11 +32,11 @@ export default function Modal({ open, onClose, title, children, footer }) {
         </div>
 
         {/* Body */}
-        <div className="px-6 py-5">{children}</div>
+        <div className="px-5 py-5 sm:px-6">{children}</div>
 
         {/* Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-3 px-6 pt-2 pb-6">
+          <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 bg-white px-5 py-4 sm:px-6">
             {footer}
           </div>
         )}

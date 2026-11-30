@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Loader2, Pencil } from 'lucide-react';
-import AthleteProfileSummary from '../components/AthleteProfileSummary';
-import MatchHistoryPanel from '../../match-report/components/MatchHistoryPanel';
-import PhysicalTestHistoryPanel from '../../physical-test/components/PhysicalTestHistoryPanel';
-import { athleteApi } from '../api/athlete.api';
-import { resolveFileUrl } from '../constants';
-import { useAuth } from '../../../context/AuthContext';
+import { useEffect, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft, Loader2, Pencil } from "lucide-react";
+import AthleteProfileSummary from "../components/AthleteProfileSummary";
+import MatchHistoryPanel from "../../match-report/components/MatchHistoryPanel";
+import PhysicalTestHistoryPanel from "../../physical-test/components/PhysicalTestHistoryPanel";
+import { athleteApi } from "../api/athlete.api";
+import { resolveFileUrl } from "../constants";
+import { useAuth } from "../../../context/AuthContext";
 
 const TABS = [
-  { key: 'biodata', label: 'Biodata', enabled: true },
-  { key: 'pertandingan', label: 'Lap Pertandingan', enabled: true },
-  { key: 'tes-fisik', label: 'Hasil Tes Fisik', enabled: true },
-  { key: 'ranking', label: 'Ranking', enabled: false },
+  { key: "biodata", label: "Biodata", enabled: true },
+  { key: "pertandingan", label: "Lap Pertandingan", enabled: true },
+  { key: "tes-fisik", label: "Hasil Tes Fisik", enabled: true },
+  { key: "ranking", label: "Ranking", enabled: false },
 ];
 
 export default function AthleteDetailPage() {
@@ -21,21 +21,20 @@ export default function AthleteDetailPage() {
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const role = user?.role;
-  const canManage =
-    role === 'Admin' || role === 'Manajemen';
+  const canManage = role === "Admin" || role === "Manajemen";
   // Role Atlet hanya melihat profil sendiri; "Kembali" diarahkan ke dashboard
   // agar tidak masuk loop: list -> redirect detail -> list.
-  const backPath = role === 'Atlet' ? '/dashboard' : '/atlet';
+  const backPath = role === "Atlet" ? "/dashboard" : "/atlet";
 
   const [athlete, setAthlete] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState(
-    searchParams.get('tab') === 'pertandingan'
-      ? 'pertandingan'
-      : searchParams.get('tab') === 'tes-fisik'
-        ? 'tes-fisik'
-        : 'biodata',
+    searchParams.get("tab") === "pertandingan"
+      ? "pertandingan"
+      : searchParams.get("tab") === "tes-fisik"
+        ? "tes-fisik"
+        : "biodata",
   );
 
   useEffect(() => {
@@ -43,14 +42,14 @@ export default function AthleteDetailPage() {
 
     (async () => {
       setLoading(true);
-      setError('');
+      setError("");
       try {
         const res = await athleteApi.fetchAthleteById(id);
         if (cancelled) return;
         setAthlete(res.data.data);
       } catch (err) {
         if (cancelled) return;
-        setError(err.response?.data?.message || 'Gagal memuat detail atlet.');
+        setError(err.response?.data?.message || "Gagal memuat detail atlet.");
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -74,7 +73,7 @@ export default function AthleteDetailPage() {
     return (
       <div className="bg-surface px-4 md:px-6 py-6">
         <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error || 'Data atlet tidak ditemukan.'}
+          {error || "Data atlet tidak ditemukan."}
         </div>
         <button
           type="button"
@@ -110,9 +109,9 @@ export default function AthleteDetailPage() {
           Kembali
         </button>
 
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 flex items-center justify-center overflow-hidden rounded-xl border-2 border-brand bg-white">
+        <div className="flex items-start sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 shrink-0 flex items-center justify-center overflow-hidden rounded-xl border-2 border-brand bg-white">
               {fotoUrl ? (
                 <img
                   src={fotoUrl}
@@ -121,15 +120,15 @@ export default function AthleteDetailPage() {
                 />
               ) : (
                 <span className="font-bold text-brand">
-                  {athlete.namaLengkap?.charAt(0) || 'A'}
+                  {athlete.namaLengkap?.charAt(0) || "A"}
                 </span>
               )}
             </div>
-            <div className="flex flex-col">
-              <span className="font-semibold text-xl md:text-2xl text-ink">
+            <div className="flex flex-col min-w-0">
+              <span className="font-semibold text-xl md:text-2xl text-ink truncate">
                 {athlete.namaLengkap}
               </span>
-              <span className="text-sm text-muted">
+              <span className="text-sm text-muted truncate">
                 {athlete.idPbsi} • {athlete.provinsi}
               </span>
             </div>
@@ -139,10 +138,12 @@ export default function AthleteDetailPage() {
             <button
               type="button"
               onClick={() => navigate(`/atlet/${athlete.uidAtlet}/edit`)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded border border-brand text-surface bg-brand font-bold text-sm hover:bg-brand-dark"
+              aria-label="Edit Profile"
+              title="Edit Profile"
+              className="shrink-0 flex items-center justify-center gap-2 p-2.5 sm:px-5 sm:py-2.5 rounded-lg sm:rounded border border-brand text-surface bg-brand font-bold text-sm hover:bg-brand-dark"
             >
               <Pencil className="w-4 h-4" />
-              Edit Profile
+              <span className="hidden sm:inline">Edit Profile</span>
             </button>
           )}
         </div>
@@ -158,25 +159,25 @@ export default function AthleteDetailPage() {
             onClick={() => tab.enabled && setActiveTab(tab.key)}
             className={`pb-3 whitespace-nowrap font-semibold text-sm border-b-2 transition-colors ${
               activeTab === tab.key && tab.enabled
-                ? 'border-brand text-brand'
-                : 'border-transparent text-muted'
-            } ${!tab.enabled ? 'opacity-40 cursor-not-allowed' : 'hover:text-brand'}`}
-            title={!tab.enabled ? 'Segera hadir' : undefined}
+                ? "border-brand text-brand"
+                : "border-transparent text-muted"
+            } ${!tab.enabled ? "opacity-40 cursor-not-allowed" : "hover:text-brand"}`}
+            title={!tab.enabled ? "Segera hadir" : undefined}
           >
             {tab.label}
           </button>
         ))}
       </div>
 
-      {activeTab === 'biodata' && (
+      {activeTab === "biodata" && (
         <AthleteProfileSummary athlete={athlete} getFile={getFile} />
       )}
 
-      {activeTab === 'pertandingan' && (
+      {activeTab === "pertandingan" && (
         <MatchHistoryPanel athleteId={athlete.uidAtlet} />
       )}
 
-      {activeTab === 'tes-fisik' && (
+      {activeTab === "tes-fisik" && (
         <PhysicalTestHistoryPanel athleteId={athlete.uidAtlet} />
       )}
     </div>
