@@ -19,7 +19,7 @@ import { errorHandler } from "./middlewares/error.middleware.js";
 
 dotenv.config();
 
-const app = express();s
+const app = express();
 
 // middleware
 app.use(express.json());
