@@ -21,6 +21,10 @@ import MatchRoundFormPage from './features/match-report/pages/MatchRoundFormPage
 import EventReportListPage from './features/event-report/pages/EventReportListPage';
 import EventReportEditorPage from './features/event-report/pages/EventReportEditorPage';
 import EventReportPrintPage from './features/event-report/pages/EventReportPrintPage';
+import PhysicalTestPage from './features/physical-test/pages/PhysicalTestPage';
+import PhysicalTestDetailPage from './features/physical-test/pages/PhysicalTestDetailPage';
+import PhysicalTestSettingsPage from './features/physical-test/pages/PhysicalTestSettingsPage';
+import PhysicalTestReportPage from './features/physical-test/pages/PhysicalTestReportPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function OldEventReportRedirect() {
@@ -165,6 +169,44 @@ function App() {
                   allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
                 >
                   <EventReportListPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tes-fisik"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <PhysicalTestPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tes-fisik/pengaturan"
+              element={
+                <ProtectedRoute allowedRoles={['Admin', 'Manajemen']}>
+                  <PhysicalTestSettingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tes-fisik/laporan"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <PhysicalTestReportPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tes-fisik/:uidPeriodeTes"
+              element={
+                <ProtectedRoute
+                  allowedRoles={['Admin', 'Manajemen', 'Pelatih', 'Official']}
+                >
+                  <PhysicalTestDetailPage />
                 </ProtectedRoute>
               }
             />

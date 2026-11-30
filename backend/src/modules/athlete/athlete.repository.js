@@ -1,5 +1,9 @@
 import { prisma } from "../../config/db.js";
 
+// Field tahun opsional: "" / null = kosongkan, undefined = jangan diubah.
+const yearUpdateValue = (value) =>
+  value === "" || value === null ? null : value || undefined;
+
 export const createAthlete = async (data, userUid, filePaths) => {
   const createData = await prisma.mAtlet.create({
     data: {
@@ -15,8 +19,8 @@ export const createAthlete = async (data, userUid, filePaths) => {
       provinsi: data.provinsi,
       klubSaatIni: data.klubSaatIni,
       asalKlubSebelumnya: data.asalKlubSebelumnya,
-      gabungSatelitPada: data.gabungSatelitPada ? new Date(data.gabungSatelitPada) : null,
-      gabungJayaRayaPada: data.gabungJayaRayaPada ? new Date(data.gabungJayaRayaPada) : null,
+      gabungSatelitPada: data.gabungSatelitPada || null,
+      gabungJayaRayaPada: data.gabungJayaRayaPada || null,
       statusAtlet: data.statusAtlet || "Aktif",
       foto: filePaths.foto,
       fileSttbSd: filePaths.fileSttbSd,
@@ -49,12 +53,8 @@ export const createManyAthletes = async (rows, userUid) => {
           provinsi: row.provinsi,
           klubSaatIni: row.klubSaatIni,
           asalKlubSebelumnya: row.asalKlubSebelumnya || null,
-          gabungSatelitPada: row.gabungSatelitPada
-            ? new Date(row.gabungSatelitPada)
-            : null,
-          gabungJayaRayaPada: row.gabungJayaRayaPada
-            ? new Date(row.gabungJayaRayaPada)
-            : null,
+          gabungSatelitPada: row.gabungSatelitPada || null,
+          gabungJayaRayaPada: row.gabungJayaRayaPada || null,
           statusAtlet: row.statusAtlet || "Aktif",
           createdBy: userUid,
           updatedBy: userUid,
@@ -234,8 +234,8 @@ export const updateDataAthlete = async (id, user, updatedData, filePaths) => {
     data: {
       ...updatedData,
       tanggalLahir: updatedData.tanggalLahir ? new Date(updatedData.tanggalLahir) : undefined,
-      gabungSatelitPada: updatedData.gabungSatelitPada ? new Date(updatedData.gabungSatelitPada) : undefined,
-      gabungJayaRayaPada: updatedData.gabungJayaRayaPada ? new Date(updatedData.gabungJayaRayaPada) : undefined,
+      gabungSatelitPada: yearUpdateValue(updatedData.gabungSatelitPada),
+      gabungJayaRayaPada: yearUpdateValue(updatedData.gabungJayaRayaPada),
       foto: filePaths.foto,
       fileSttbSd: filePaths.fileSttbSd,
       fileKk: filePaths.fileKk,

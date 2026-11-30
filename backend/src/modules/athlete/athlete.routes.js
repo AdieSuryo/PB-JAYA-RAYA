@@ -10,7 +10,7 @@ import {
   importExcelAthleteController,
 } from "./athlete.controller.js";
 import multer from "multer";
-import { localUpload } from "../../utils/fileUpload.js";
+import { cloudUpload } from "../../utils/fileUpload.js";
 import { protect } from "../../middlewares/auth.middleware.js";
 import { validate } from "../../middlewares/validation.middleware.js";
 import { createAtletSchema, updateAtletSchema } from "./athlete.validation.js";
@@ -46,7 +46,7 @@ router.post(
   importExcelAthleteController,
 );
 
-const athleteUploads = localUpload.fields([
+const athleteUploads = cloudUpload.fields([
   { name: "foto", maxCount: 1 },
   { name: "fileSttbSd", maxCount: 1 },
   { name: "fileKk", maxCount: 1 },

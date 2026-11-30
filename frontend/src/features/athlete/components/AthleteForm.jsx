@@ -6,6 +6,10 @@ import { resolveFileUrl } from '../constants';
 const inputClass =
   'w-full px-3 py-2 text-sm border border-line rounded bg-white text-ink placeholder:text-gray-400 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30 transition-colors disabled:bg-surface disabled:text-muted';
 
+// Sama dengan batas tahun di backend (athlete.validation.js).
+const MIN_YEAR = 1900;
+const MAX_YEAR = new Date().getFullYear() + 1;
+
 // ==== Sub-komponen (module scope agar tidak kehilangan fokus saat re-render) ====
 
 function SectionTitle({ children }) {
@@ -24,10 +28,12 @@ function FieldLabel({ label, required }) {
   );
 }
 
-function TextInput({ type = 'text', placeholder = '', value, onChange, disabled }) {
+function TextInput({ type = 'text', placeholder = '', value, onChange, disabled, min, max }) {
   return (
     <input
       type={type}
+      min={min}
+      max={max}
       value={value || ''}
       onChange={onChange}
       placeholder={placeholder}
@@ -132,7 +138,7 @@ function FotoSection({ files, existing, onFileChange, disabled }) {
       >
         Upload Photo
       </button>
-      <p className="text-xs text-muted">Hanya file JPG/PNG, maksimal 2MB</p>
+      <p className="text-xs text-muted">Hanya file JPG/PNG, maksimal 5MB</p>
     </div>
   );
 }
@@ -236,7 +242,7 @@ export default function AthleteForm({
           <section>
             <SectionTitle>Identitas Atlet</SectionTitle>
             <div className="flex flex-col gap-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <FieldLabel label="NIK" required />
                   <TextInput {...field('nik')} placeholder="3273012345678901" disabled={disabled} />
@@ -260,7 +266,7 @@ export default function AthleteForm({
           {/* Data Kelahiran */}
           <section>
             <SectionTitle>Data Kelahiran</SectionTitle>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <FieldLabel label="Tempat Lahir" required />
                 <TextInput {...field('tempatLahir')} placeholder="Jakarta" disabled={disabled} />
@@ -275,7 +281,7 @@ export default function AthleteForm({
           {/* Data Fisik */}
           <section>
             <SectionTitle>Data Fisik</SectionTitle>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <FieldLabel label="Jenis Kelamin" required />
                 <SelectInput
@@ -340,17 +346,31 @@ export default function AthleteForm({
             </div>
           </section>
 
-          {/* Tanggal Bergabung */}
+          {/* Tahun Bergabung */}
           <section>
-            <SectionTitle>Tanggal Bergabung</SectionTitle>
+            <SectionTitle>Tahun Bergabung</SectionTitle>
             <div className="flex flex-col gap-4">
               <div>
-                <FieldLabel label="Gabung Satelit Pada" />
-                <TextInput type="date" {...field('gabungSatelitPada')} disabled={disabled} />
+                <FieldLabel label="Tahun Gabung Satelit" />
+                <TextInput
+                  type="number"
+                  min={MIN_YEAR}
+                  max={MAX_YEAR}
+                  placeholder="2020"
+                  {...field('gabungSatelitPada')}
+                  disabled={disabled}
+                />
               </div>
               <div>
-                <FieldLabel label="Gabung Jaya Raya Pada" />
-                <TextInput type="date" {...field('gabungJayaRayaPada')} disabled={disabled} />
+                <FieldLabel label="Tahun Gabung Jaya Raya" />
+                <TextInput
+                  type="number"
+                  min={MIN_YEAR}
+                  max={MAX_YEAR}
+                  placeholder="2018"
+                  {...field('gabungJayaRayaPada')}
+                  disabled={disabled}
+                />
               </div>
             </div>
           </section>

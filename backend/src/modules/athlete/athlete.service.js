@@ -15,6 +15,24 @@ import {
   validateImportRows,
   generateAthleteTemplate,
 } from "./athlete.importer.js";
+import { uploadFilesToCloudinary } from "../../utils/fileUpload.js";
+
+const ATHLETE_FILE_FIELDS = [
+  "foto",
+  "fileSttbSd",
+  "fileKk",
+  "fileNisnOnline",
+  "fileAkteKelahiran",
+];
+
+const buildFilePaths = async (files = {}, existing = null) => {
+  const uploaded = await uploadFilesToCloudinary(files, "atlet");
+
+  return ATHLETE_FILE_FIELDS.reduce((acc, field) => {
+    acc[field] = uploaded[field] ?? existing?.[field] ?? null;
+    return acc;
+  }, {});
+};
 
 export const addAthlete = async (data, userUid, files) => {
   const isExists = await findByNik(data.nik);
@@ -22,13 +40,7 @@ export const addAthlete = async (data, userUid, files) => {
     throw appError("Atlet dengan NIK tersebut sudah ada", 409);
   }
 
-  const filePaths = {
-    foto: files.foto ? `/uploads/atlet/foto/${files.foto[0].filename}` : null,
-    fileSttbSd: files.fileSttbSd ? `/uploads/atlet/dokumen/${files.fileSttbSd[0].filename}` : null,
-    fileKk: files.fileKk ? `/uploads/atlet/dokumen/${files.fileKk[0].filename}` : null,
-    fileNisnOnline: files.fileNisnOnline ? `/uploads/atlet/dokumen/${files.fileNisnOnline[0].filename}` : null,
-    fileAkteKelahiran: files.fileAkteKelahiran ? `/uploads/atlet/dokumen/${files.fileAkteKelahiran[0].filename}` : null,
-  };
+  const filePaths = await buildFilePaths(files);
 
   const dataAthlete = await createAthlete(data, userUid, filePaths);
   return dataAthlete;
@@ -151,13 +163,7 @@ export const editDataAthlete = async (id, user, data, files) => {
     throw appError("Data tidak ditemukan", 404);
   }
 
-  const filePaths = {
-    foto: files.foto ? `/uploads/atlet/foto/${files.foto[0].filename}` : isUserExists.foto,
-    fileSttbSd: files.fileSttbSd ? `/uploads/atlet/dokumen/${files.fileSttbSd[0].filename}` : isUserExists.fileSttbSd,
-    fileKk: files.fileKk ? `/uploads/atlet/dokumen/${files.fileKk[0].filename}` : isUserExists.fileKk,
-    fileNisnOnline: files.fileNisnOnline ? `/uploads/atlet/dokumen/${files.fileNisnOnline[0].filename}` : isUserExists.fileNisnOnline,
-    fileAkteKelahiran: files.fileAkteKelahiran ? `/uploads/atlet/dokumen/${files.fileAkteKelahiran[0].filename}` : isUserExists.fileAkteKelahiran,
-  };
+  const filePaths = await buildFilePaths(files, isUserExists);
 
   const updatedData = await updateDataAthlete(id, user, data, filePaths);
   return updatedData;

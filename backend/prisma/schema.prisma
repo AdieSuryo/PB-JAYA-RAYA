@@ -51,6 +51,17 @@ enum KategoriSektor {
   Teknik
 }
 
+enum ArahTes {
+  NAIK
+  TURUN
+}
+
+enum ModeHitung {
+  THRESHOLD
+  LOOKUP
+  FORMULA
+}
+
 model MUser {
   uidUser            String     @id @default(uuid()) @db.VarChar(36)
   email              String     @db.VarChar(100)
@@ -92,8 +103,8 @@ model MAtlet {
 
   klubSaatIni        String    @db.VarChar(100)
   asalKlubSebelumnya String?   @db.VarChar(100)
-  gabungSatelitPada  DateTime? @db.Date
-  gabungJayaRayaPada DateTime? @db.Date
+  gabungSatelitPada  Int?      @db.Integer
+  gabungJayaRayaPada Int?      @db.Integer
 
   foto              String? @db.VarChar(255)
   fileSttbSd        String? @db.VarChar(255)
@@ -112,6 +123,7 @@ model MAtlet {
 
   historiPertandinganList THistoriPertandingan[] @relation("AtletHistoriPertandingan")
   partnerPertandinganList THistoriPertandingan[] @relation("PartnerHistoriPertandingan")
+  hasilTesFisikList       THasilTesFisik[]       @relation("AtletHasilTesFisik")
 }
 
 model MPelatih {
@@ -400,4 +412,149 @@ model TLaporanKegiatan {
   pertandingan MPertandingan @relation("PertandinganLaporanKegiatan", fields: [uidPertandingan], references: [uidPertandingan])
 
   @@index([uidPertandingan])
+}
+
+// ---------------------------------------------------------------------------
+// Modul Tes Fisik
+// ---------------------------------------------------------------------------
+
+model MJenisTes {
+  uidJenisTes     String      @id @default(uuid()) @db.VarChar(36)
+  kode            String      @unique @db.VarChar(50)
+  nama            String      @db.VarChar(100)
+  deskripsi       String?     @db.Text
+  satuan          String      @db.VarChar(50)
+  arah            ArahTes     @default(NAIK)
+  butuhSubTes     Boolean     @default(false)
+  mode            ModeHitung?
+  parameterSchema Json?
+  konfigurasi     Json?
+  urutan          Int         @default(0)
+  aktif           Boolean     @default(true)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
+
+  subTesList  MSubTes[]           @relation("JenisTesSubTes")
+  standarList MStandarTesFisik[] @relation("JenisTesStandar")
+  hasilList   THasilTesFisik[]    @relation("JenisTesHasil")
+
+  @@index([urutan])
+  @@index([aktif])
+}
+
+model MSubTes {
+  uidSubTes       String      @id @default(uuid()) @db.VarChar(36)
+  uidJenisTes     String      @db.VarChar(36)
+  kode            String      @db.VarChar(50)
+  nama            String      @db.VarChar(100)
+  mode            ModeHitung
+  parameterSchema Json
+  konfigurasi     Json?
+  urutan          Int         @default(0)
+  aktif           Boolean     @default(true)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
+
+  jenisTes    MJenisTes          @relation("JenisTesSubTes", fields: [uidJenisTes], references: [uidJenisTes])
+  standarList MStandarTesFisik[] @relation("SubTesStandar")
+  hasilList   THasilTesFisik[]   @relation("SubTesHasil")
+
+  @@unique([uidJenisTes, kode])
+  @@index([uidJenisTes, urutan])
+  @@index([aktif])
+}
+
+model MStandarTesFisik {
+  uidStandarTes  String       @id @default(uuid()) @db.VarChar(36)
+  uidJenisTes    String       @db.VarChar(36)
+  uidSubTes      String?      @db.VarChar(36)
+  jenisKelamin   JenisKelamin
+  usiaMin        Int
+  usiaMax        Int
+  ambang         Json
+  versi          String       @db.VarChar(20)
+  berlakuMulai   DateTime     @db.Date
+  berlakuSampai  DateTime?    @db.Date
+  aktif          Boolean      @default(true)
+  catatan        String?      @db.Text
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
+
+  jenisTes MJenisTes      @relation("JenisTesStandar", fields: [uidJenisTes], references: [uidJenisTes])
+  subTes   MSubTes?       @relation("SubTesStandar", fields: [uidSubTes], references: [uidSubTes])
+  hasilList THasilTesFisik[] @relation("StandarHasil")
+
+  @@index([uidJenisTes, uidSubTes, jenisKelamin, usiaMin, usiaMax])
+  @@index([berlakuMulai, berlakuSampai])
+  @@index([aktif])
+}
+
+model MPeriodeTes {
+  uidPeriodeTes     String       @id @default(uuid()) @db.VarChar(36)
+  tahun             Int
+  periode           Int
+  jenisKelamin      JenisKelamin
+  tanggalPelaksanaan DateTime    @db.Date
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
+
+  hasilList THasilTesFisik[] @relation("PeriodeHasil")
+
+  @@unique([tahun, periode, jenisKelamin])
+  @@index([tahun, periode])
+  @@index([tanggalPelaksanaan])
+}
+
+model THasilTesFisik {
+  uidHasilTes   String  @id @default(uuid()) @db.VarChar(36)
+  uidPeriodeTes String  @db.VarChar(36)
+  uidAtlet      String  @db.VarChar(36)
+  uidJenisTes   String  @db.VarChar(36)
+  uidSubTes     String? @db.VarChar(36)
+  subTesKey     String  @default("") @db.VarChar(50)
+  uidStandarTes String  @db.VarChar(36)
+  usia          Int
+  parameter     Json
+  nilai         Float
+  kategori      String  @db.VarChar(50)
+  skor          Float?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  createdBy String    @db.VarChar(36)
+  updatedBy String    @db.VarChar(36)
+  deletedBy String?   @db.VarChar(36)
+
+  periode  MPeriodeTes      @relation("PeriodeHasil", fields: [uidPeriodeTes], references: [uidPeriodeTes])
+  atlet    MAtlet           @relation("AtletHasilTesFisik", fields: [uidAtlet], references: [uidAtlet])
+  jenisTes MJenisTes        @relation("JenisTesHasil", fields: [uidJenisTes], references: [uidJenisTes])
+  subTes   MSubTes?         @relation("SubTesHasil", fields: [uidSubTes], references: [uidSubTes])
+  standar  MStandarTesFisik @relation("StandarHasil", fields: [uidStandarTes], references: [uidStandarTes])
+
+  @@unique([uidPeriodeTes, uidAtlet, uidJenisTes, subTesKey])
+  @@index([uidPeriodeTes])
+  @@index([uidAtlet])
+  @@index([uidJenisTes])
+  @@index([uidSubTes])
 }

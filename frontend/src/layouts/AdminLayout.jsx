@@ -1,13 +1,19 @@
 import { useState } from 'react';
 import { Menu } from 'lucide-react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar from '../components/common/Sidebar';
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const location = useLocation();
+  const cetakBersih = location.pathname === '/tes-fisik/laporan';
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div
+      className={`flex min-h-screen bg-white ${
+        cetakBersih ? 'admin-print-clean' : ''
+      }`}
+    >
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex flex-col flex-1 min-w-0">

@@ -1,0 +1,452 @@
+.physical-report-page {
+  min-height: 100vh;
+  padding: 16px;
+  background: #f4f6f9;
+  color: #111827;
+}
+
+@media (min-width: 768px) {
+  .physical-report-page {
+    padding: 24px;
+  }
+}
+
+.physical-report-toolbar {
+  max-width: 1400px;
+  margin: 0 auto 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.physical-report-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  color: #dc142c;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.physical-report-back:hover {
+  text-decoration: underline;
+}
+
+.physical-report-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.physical-report-heading h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+}
+
+@media (min-width: 640px) {
+  .physical-report-heading h1 {
+    font-size: 22px;
+  }
+}
+
+.physical-report-heading p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.physical-report-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #dc142c;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .physical-report-print {
+    padding: 10px 18px;
+  }
+}
+
+.physical-report-print:hover {
+  background: #b50016;
+}
+
+.physical-report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.physical-report-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 100%;
+  max-width: none;
+  padding: 0 12px;
+  height: 42px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #6b7280;
+}
+
+@media (min-width: 768px) {
+  .physical-report-search {
+    flex: 1 1 260px;
+    max-width: 360px;
+  }
+}
+
+.physical-report-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #111827;
+  background: transparent;
+}
+
+.physical-report-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .physical-report-select {
+    width: auto;
+    min-width: 200px;
+  }
+}
+
+.physical-report-select select {
+  width: 100%;
+  height: 42px;
+  padding: 0 36px 0 12px;
+  appearance: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.physical-report-select svg {
+  position: absolute;
+  right: 12px;
+  top: 13px;
+  pointer-events: none;
+  color: #6b7280;
+}
+
+.physical-report-advanced-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  align-self: flex-end;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .physical-report-advanced-toggle {
+    padding: 0 16px;
+    align-self: auto;
+  }
+}
+
+.physical-report-advanced-toggle:hover {
+  border-color: #dc142c;
+}
+
+.physical-report-advanced {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.physical-report-advanced label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.physical-report-advanced input {
+  height: 38px;
+  width: 100%;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #111827;
+}
+
+.physical-report-advanced button {
+  grid-column: 1 / -1;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #dc142c;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #dc142c;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .physical-report-advanced {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .physical-report-advanced input {
+    width: 180px;
+  }
+
+  .physical-report-advanced button {
+    grid-column: auto;
+  }
+}
+
+.physical-report-count {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.physical-report-error,
+.physical-report-loading {
+  max-width: 1400px;
+  margin: 0 auto 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.physical-report-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.physical-report-loading {
+  background: #ffffff;
+  color: #6b7280;
+  text-align: center;
+}
+
+.physical-report-sheet {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .physical-report-sheet {
+    padding: 28px;
+  }
+}
+
+.physical-report-doc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #dc142c;
+}
+
+.physical-report-club {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #dc142c;
+}
+
+.physical-report-doc-header h2 {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.physical-report-doc-meta p {
+  font-size: 12px;
+  color: #4b5563;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .physical-report-doc-meta p {
+    text-align: right;
+  }
+}
+
+.physical-report-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.physical-report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.physical-report-table th,
+.physical-report-table td {
+  border: 1px solid #d1d5db;
+  padding: 8px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.physical-report-table thead tr:first-child th {
+  background: #dc142c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.physical-report-table thead tr:nth-child(2) th {
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.physical-report-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.physical-report-name {
+  text-align: left !important;
+  font-weight: 700;
+  color: #111827;
+}
+
+.physical-report-name span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.physical-report-empty {
+  padding: 24px !important;
+  color: #6b7280;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .physical-report-page {
+    min-height: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .admin-print-clean > aside,
+  .admin-print-clean > div.fixed,
+  .admin-print-clean > div > header,
+  .admin-print-clean > div > footer {
+    display: none !important;
+  }
+
+  .physical-report-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  .physical-report-doc-header {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .physical-report-doc-header h2 {
+    font-size: 16px;
+  }
+
+  .physical-report-doc-meta p {
+    font-size: 10px;
+  }
+
+  .physical-report-table-wrap {
+    display: block !important;
+    overflow: visible;
+  }
+
+  .physical-report-table {
+    font-size: 9pt;
+  }
+
+  .physical-report-table th,
+  .physical-report-table td {
+    padding: 4px 5px;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

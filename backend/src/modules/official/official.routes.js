@@ -9,7 +9,7 @@ import {
   fetchOfficialsController,
   importExcelOfficialController,
 } from "./official.controller.js";
-import { localUpload } from "../../utils/fileUpload.js";
+import { cloudUpload } from "../../utils/fileUpload.js";
 import { protect } from "../../middlewares/auth.middleware.js";
 import { validate } from "../../middlewares/validation.middleware.js";
 import {
@@ -52,7 +52,7 @@ router.get("/detail/:id", protect(), fetchOfficialByIdController);
 router.post(
   "/import-data",
   protect("admin:official:manage"),
-  localUpload.single("foto"),
+  cloudUpload.single("foto"),
   validate(createOfficialSchema),
   addOfficialController,
 );
@@ -60,7 +60,7 @@ router.post(
 router.put(
   "/edit/:id",
   protect("admin:official:manage"),
-  localUpload.single("foto"),
+  cloudUpload.single("foto"),
   validate(updateOfficialSchema),
   editOfficialController,
 );

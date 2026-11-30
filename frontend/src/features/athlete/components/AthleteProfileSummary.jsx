@@ -10,11 +10,14 @@ import {
 } from "lucide-react";
 import { ATHLETE_DOCUMENTS } from "../constants";
 
-const formatMonthYear = (value) => {
-  if (!value) return "-";
-  const d = new Date(String(value));
-  if (Number.isNaN(d.getTime())) return "-";
-  return d.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+const formatYear = (value) => {
+  if (value === null || value === undefined || value === '') return '-';
+  // Backend mengirim number. Data lama berupa tanggal penuh ISO.
+  const text = String(value);
+  if (/^\d{4}$/.test(text)) return text;
+  const d = new Date(text);
+  if (Number.isNaN(d.getTime())) return text.slice(0, 4) || '-';
+  return String(d.getUTCFullYear());
 };
 
 const formatDate = (value) => {
@@ -46,16 +49,19 @@ function InfoCard({ rows }) {
   return (
     <div className="rounded-lg border border-brand/40 bg-white overflow-hidden divide-y divide-brand/40">
       {rows.map(([label, value, isBold]) => (
-        <div key={label} className="flex items-center px-4 py-3.5">
+        <div
+          key={label}
+          className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:gap-0"
+        >
           {/* Kolom Kiri: Label */}
-          <div className="w-36 sm:w-44 flex-shrink-0 pr-3 border-r border-brand/40">
+          <div className="w-24 sm:w-40 flex-shrink-0 sm:pr-3 sm:border-r sm:border-brand/40">
             <span className="block text-xs font-bold text-muted uppercase leading-snug">
               {label}
             </span>
           </div>
 
           {/* Kolom Kanan: Value */}
-          <div className="flex-1 pl-4 min-w-0">
+          <div className="min-w-0 sm:flex-1 sm:pl-4">
             <span
               className={`block text-sm text-ink break-words ${
                 isBold ? "font-bold" : "font-medium"
@@ -128,10 +134,10 @@ function OverviewCard({ athlete, foto }) {
             <CalendarDays className="w-5 h-5 text-brand flex-shrink-0" />
             <div className="flex flex-col min-w-0">
               <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
-                Tanggal Bergabung Satelit
+                Tahun Bergabung Satelit
               </span>
               <span className="text-sm font-bold text-ink break-words sm:truncate mt-0.5">
-                {formatMonthYear(athlete.gabungSatelitPada)}
+                {formatYear(athlete.gabungSatelitPada)}
               </span>
             </div>
           </div>
@@ -171,8 +177,8 @@ export default function AthleteProfileSummary({ athlete, getFile }) {
     ["Provinsi", athlete.provinsi],
     ["Klub Sekarang", athlete.klubSaatIni, true],
     ["Klub Sebelumnya", athlete.asalKlubSebelumnya],
-    ["Bln Bergabung Satelit", formatMonthYear(athlete.gabungSatelitPada)],
-    ["Bln Bergabung Jaya Raya", formatMonthYear(athlete.gabungJayaRayaPada)],
+    ["Tahun Bergabung Satelit", formatYear(athlete.gabungSatelitPada)],
+    ["Tahun Bergabung Jaya Raya", formatYear(athlete.gabungJayaRayaPada)],
   ];
 
   // Foto sudah tampil di OverviewCard, jadi tidak diulang di daftar dokumen.
@@ -199,8 +205,8 @@ export default function AthleteProfileSummary({ athlete, getFile }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <section>
           <SectionHeader icon={FileText}>Verifikasi Dokumen</SectionHeader>
-          <div className="overflow-hidden rounded-lg border border-brand/40 bg-white">
-            <table className="w-full text-sm">
+          <div className="overflow-x-auto rounded-lg border border-brand/40 bg-white">
+            <table className="w-full text-sm min-w-[320px]">
               <thead className="bg-surface">
                 <tr>
                   <th className="px-4 py-4 text-left font-bold text-[11px] text-muted uppercase">

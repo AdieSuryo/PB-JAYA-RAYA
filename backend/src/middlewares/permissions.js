@@ -42,4 +42,16 @@ export const PERMISSIONS = {
     jenis: ["pelatih_teknik", "pelatih_fisik"],
   },
   "event-report:manage": { role: ["Admin", "Manajemen"] },
+
+  // --- TES FISIK ---
+  "physical-test:read": {
+    role: ["Admin", "Manajemen", "Pelatih", "Official", "Atlet"],
+    jenis: ["pelatih_teknik", "pelatih_fisik"],
+  },
+  "physical-test:input": {
+    role: ["Admin", "Manajemen", "Pelatih", "Official"],
+    jenis: ["pelatih_teknik", "pelatih_fisik"],
+  },
+  "physical-test:standard:manage": { role: ["Admin", "Manajemen"] },
+  "physical-test:period:manage": { role: ["Admin", "Manajemen"] },
 };

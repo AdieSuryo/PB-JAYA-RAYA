@@ -1,5 +1,4 @@
 import { v2 as cloudinary } from "cloudinary";
-import multer from "multer";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -10,20 +9,14 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-// config multer
-const storage = multer.memoryStorage();
-
-export const uploadMiddleware = multer({
-  storage,
-  limits: { fileSize: 2 * 1024 * 1024 },
-}).single("img"); //nama field di form-data
-
 // fungsi upload cloudinary
-export const uploadToCloudinary = (fileBuffer, folderName) => {
+export const uploadToCloudinary = (fileBuffer, folder, publicId) => {
   return new Promise((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
-        folder: `pbjr_apps/${folderName}`,
+        folder: `pbjr_apps/${folder}`,
+        public_id: publicId,
+        resource_type: "auto",
       },
       (error, result) => {
         if (error) return reject(error);
@@ -35,10 +28,17 @@ export const uploadToCloudinary = (fileBuffer, folderName) => {
 };
 
 // optimasi size foto
-export const getOptimizedUrl = (publicId) => {
+export const getOptimizedUrl = (publicId, resourceType = "image") => {
+  if (resourceType !== "image") {
+    return cloudinary.url(publicId, {
+      resource_type: resourceType,
+      secure: true,
+    });
+  }
+
   return cloudinary.url(publicId, {
-    fetch_format: "auto", // f_auto: Mengubah format ke WebP secara otomatis
-    quality: "auto", // q_auto: Mengompres kualitas gambar secara cerdas tanpa merusak visual noticeable
+    fetch_format: "auto",
+    quality: "auto",
     secure: true,
   });
 };

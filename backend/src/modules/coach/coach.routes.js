@@ -9,7 +9,7 @@ import {
   fetchCoachesController,
   importExcelCoachController,
 } from "./coach.controller.js";
-import { localUpload } from "../../utils/fileUpload.js";
+import { cloudUpload } from "../../utils/fileUpload.js";
 import { protect } from "../../middlewares/auth.middleware.js";
 import { validate } from "../../middlewares/validation.middleware.js";
 import { createCoachSchema, updateCoachSchema } from "./coach.validation.js";
@@ -29,7 +29,7 @@ const excelUpload = multer({
   },
 });
 
-const coachUploads = localUpload.fields([
+const coachUploads = cloudUpload.fields([
   { name: "foto", maxCount: 1 },
   { name: "fileSertifikasiKota", maxCount: 1 },
   { name: "fileSertifikasiProvinsi", maxCount: 1 },

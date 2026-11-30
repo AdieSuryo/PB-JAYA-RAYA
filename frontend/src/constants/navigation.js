@@ -36,16 +36,16 @@ export const NAV_SECTIONS = [
         roles: [ROLES.ADMIN, ROLES.MANAJEMEN, ROLES.PELATIH, ROLES.OFFICIAL],
       },
       {
-        label: 'Modul Tes',
-        path: '/modul-tes',
+        label: 'Tes Fisik',
+        path: '/tes-fisik',
         icon: ClipboardList,
-        roles: [ROLES.ADMIN, ROLES.MANAJEMEN, ROLES.PELATIH],
+        roles: [ROLES.ADMIN, ROLES.MANAJEMEN, ROLES.PELATIH, ROLES.OFFICIAL],
       },
       {
-        label: 'Laporan Tes',
-        path: '/laporan-tes',
+        label: 'Laporan Tes Fisik',
+        path: '/tes-fisik/laporan',
         icon: FileBarChart,
-        roles: [ROLES.ADMIN, ROLES.MANAJEMEN, ROLES.PELATIH],
+        roles: [ROLES.ADMIN, ROLES.MANAJEMEN, ROLES.PELATIH, ROLES.OFFICIAL],
       },
       {
         label: 'Daftar Pertandingan',

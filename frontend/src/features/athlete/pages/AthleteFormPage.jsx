@@ -35,6 +35,16 @@ const dateInputValue = (value) => {
   return String(value).slice(0, 10);
 };
 
+const yearInputValue = (value) => {
+  if (value === null || value === undefined || value === '') return '';
+  // Data lama berupa tanggal penuh; ambil 4 digit tahun.
+  return String(value).slice(0, 4);
+};
+
+// Batas tahun yang sama dengan backend (athlete.validation.js).
+const MIN_YEAR = 1900;
+const MAX_YEAR = new Date().getFullYear() + 1;
+
 // Form tambah/edit atlet dengan fase preview sebelum simpan.
 export default function AthleteFormPage() {
   const { id } = useParams();
@@ -77,8 +87,8 @@ export default function AthleteFormPage() {
           alamat: data.alamat || '',
           klubSaatIni: data.klubSaatIni || '',
           asalKlubSebelumnya: data.asalKlubSebelumnya || '',
-          gabungSatelitPada: dateInputValue(data.gabungSatelitPada),
-          gabungJayaRayaPada: dateInputValue(data.gabungJayaRayaPada),
+          gabungSatelitPada: yearInputValue(data.gabungSatelitPada),
+          gabungJayaRayaPada: yearInputValue(data.gabungJayaRayaPada),
         });
       } catch (err) {
         if (cancelled) return;
@@ -121,10 +131,31 @@ export default function AthleteFormPage() {
       .map(([, label]) => label);
   }, [form]);
 
+  const invalidYears = useMemo(() => {
+    return ['gabungSatelitPada', 'gabungJayaRayaPada']
+      .filter((key) => {
+        const raw = String(form[key] ?? '').trim();
+        if (!raw) return false;
+        const year = Number(raw);
+        return !Number.isInteger(year) || year < MIN_YEAR || year > MAX_YEAR;
+      })
+      .map((key) =>
+        key === 'gabungSatelitPada'
+          ? 'Tahun Gabung Satelit'
+          : 'Tahun Gabung Jaya Raya',
+      );
+  }, [form]);
+
   const handlePreview = () => {
     setError('');
     if (missingFields.length) {
       setError(`Lengkapi data berikut: ${missingFields.join(', ')}.`);
+      return;
+    }
+    if (invalidYears.length) {
+      setError(
+        `Tahun tidak valid (${MIN_YEAR}–${MAX_YEAR}): ${invalidYears.join(', ')}.`,
+      );
       return;
     }
     setStep('preview');

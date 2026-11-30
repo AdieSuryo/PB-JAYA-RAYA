@@ -78,14 +78,34 @@ export default function Sidebar({ open, onClose }) {
     return { label: item.label, path: item.path };
   };
 
+  // Menu yang aktif adalah path terpanjang yang cocok dengan URL saat ini.
+  // Ini mencegah menu induk ikut aktif saat membuka sub-menu, misalnya
+  // /tes-fisik/laporan tidak boleh mengaktifkan /tes-fisik.
+  const kandidatAktif = [];
+  for (const section of NAV_SECTIONS) {
+    for (const item of section.items) {
+      if (!item.roles.includes(role)) continue;
+      kandidatAktif.push(resolveItem(item).path);
+    }
+  }
+  for (const item of FOOTER_NAV) {
+    if (!item.roles.includes(role)) continue;
+    kandidatAktif.push(resolveItem(item).path);
+  }
+
+  const activeTarget =
+    kandidatAktif
+      .filter(
+        (path) =>
+          location.pathname === path ||
+          location.pathname.startsWith(`${path}/`),
+      )
+      .sort((a, b) => b.length - a.length)[0] || null;
+
   const renderItem = (item) => {
     if (!item.roles.includes(role)) return null;
     const { label, path: target } = resolveItem(item);
-    // Active juga saat berada di sub-route (mis. /atlet/:id, /atlet/tambah).
-    const isActive =
-      location.pathname === target ||
-      location.pathname === item.path ||
-      location.pathname.startsWith(`${item.path}/`);
+    const isActive = Boolean(activeTarget && target === activeTarget);
     return (
       <NavLink
         key={item.path}
