@@ -80,15 +80,18 @@ Setiap modul di backend disusun secara terisolasi di bawah direktori `src/module
 
 ---
 
-## 5. File Storage (Lokal)
+## 5. File Storage (Cloudinary)
 
-- **Penyimpanan**: Semua berkas diunggah dan disimpan secara lokal pada direktori `backend/uploads/`.
-- **Struktur Folder Upload**:
-  - `uploads/atlet/foto` & `uploads/atlet/dokumen`
-  - `uploads/pelatih/foto` & `uploads/pelatih/sertifikasi`
-  - `uploads/official/foto`
-- **Helper Upload**: Wajib menggunakan `localUpload` dari `src/utils/fileUpload.js`.
-- **Database Path**: Simpan *relative path* berkas di database (contoh: `/uploads/atlet/foto/foto-123456789.png`).
+- **Penyimpanan**: Seluruh berkas diunggah ke Cloudinary via `upload_stream`. Multer memakai `memoryStorage` (file tidak disimpan di disk).
+- **Struktur Folder Cloudinary**: Mengikuti struktur direktori lokal sebelumnya, dengan prefix `pbjr_apps/`:
+  - `pbjr_apps/atlet/foto` & `pbjr_apps/atlet/dokumen`
+  - `pbjr_apps/pelatih/foto` & `pbjr_apps/pelatih/sertifikasi`
+  - `pbjr_apps/official/foto`
+- **Penamaan File**: `public_id` = `<field>-<timestamp>-<random>` (contoh: `foto-1700000000000-123456789`), tanpa ekstensi. Ekstensi muncul otomatis pada URL delivered.
+- **Helper Upload**: Wajib menggunakan `cloudUpload` dan `uploadFilesToCloudinary(files, entity)` dari `src/utils/fileUpload.js`. Helper ini mengembalikan peta `field -> optimized secure URL`.
+- **Database Path**: Simpan *optimized secure URL* hasil `getOptimizedUrl(public_id)` (`f_auto`, `q_auto`), bukan path lokal.
+- **Legacy Data**: Baris lama yang masih berisi `/uploads/...` sengaja dipertahankan. Static route `app.use("/uploads", ...)` di `server.js` tetap aktif (deprecated) untuk melayani data tersebut. Frontend wajib mendeteksi awalan `/uploads/` → pakai endpoint lokal; selain itu → pakai URL Cloudinary.
+- **Error Handling**: Kegagalan upload dibungkus `appError("Gagal mengunggah berkas ke Cloudinary", 500)`.
 
 ---
 

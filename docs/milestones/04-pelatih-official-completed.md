@@ -129,5 +129,5 @@ Dokumen ini menggabungkan tiga milestone yang dirujuk di `docs/milestones/README
 
 ## 6. Sisa Pekerjaan & Catatan
 - **MS-05 belum selesai penuh**: bagian **Penjadwalan & Latihan** belum ada. Status MS-05 di README ditandai In Progress.
-- **File unggahan belum di-ignore**: repository ini belum punya `.gitignore`, sehingga `backend/uploads/` (atlet, pelatih, official) masih muncul sebagai file untracked.
+- **Upload beralih ke Cloudinary**: berkas baru tidak lagi ditulis ke `backend/uploads/`. Folder lama tetap ada hanya untuk data legacy dan sebaiknya tetap di-ignore bila repository belum punya `.gitignore`.
 - **Perubahan belum di-commit**: seluruh pekerjaan MS-04..MS-06 masih berupa perubahan lokal di working tree.

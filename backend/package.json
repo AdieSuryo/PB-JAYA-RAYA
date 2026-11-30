@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/server.js",
-    "seed:sektor": "node src/seed/seedSektor.js"
+    "seed:sektor": "node src/seed/seedSektor.js",
+    "seed:tes-fisik": "node src/seed/seedPhysicalTest.js",
+    "seed:revisi-tes-fisik": "node src/seed/revisiAggregasiTesFisik.js"
   },
   "keywords": [],
   "author": "",

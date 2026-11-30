@@ -3,6 +3,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Loader2, Pencil } from 'lucide-react';
 import AthleteProfileSummary from '../components/AthleteProfileSummary';
 import MatchHistoryPanel from '../../match-report/components/MatchHistoryPanel';
+import PhysicalTestHistoryPanel from '../../physical-test/components/PhysicalTestHistoryPanel';
 import { athleteApi } from '../api/athlete.api';
 import { resolveFileUrl } from '../constants';
 import { useAuth } from '../../../context/AuthContext';
@@ -10,7 +11,7 @@ import { useAuth } from '../../../context/AuthContext';
 const TABS = [
   { key: 'biodata', label: 'Biodata', enabled: true },
   { key: 'pertandingan', label: 'Lap Pertandingan', enabled: true },
-  { key: 'tes-fisik', label: 'Hasil Tes Fisik', enabled: false },
+  { key: 'tes-fisik', label: 'Hasil Tes Fisik', enabled: true },
   { key: 'ranking', label: 'Ranking', enabled: false },
 ];
 
@@ -30,7 +31,11 @@ export default function AthleteDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState(
-    searchParams.get('tab') === 'pertandingan' ? 'pertandingan' : 'biodata',
+    searchParams.get('tab') === 'pertandingan'
+      ? 'pertandingan'
+      : searchParams.get('tab') === 'tes-fisik'
+        ? 'tes-fisik'
+        : 'biodata',
   );
 
   useEffect(() => {
@@ -169,6 +174,10 @@ export default function AthleteDetailPage() {
 
       {activeTab === 'pertandingan' && (
         <MatchHistoryPanel athleteId={athlete.uidAtlet} />
+      )}
+
+      {activeTab === 'tes-fisik' && (
+        <PhysicalTestHistoryPanel athleteId={athlete.uidAtlet} />
       )}
     </div>
   );

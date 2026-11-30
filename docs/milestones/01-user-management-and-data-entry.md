@@ -44,6 +44,6 @@ Membangun fondasi pendataan master entitas (Atlet, Pelatih, Official) dan manaje
 ---
 
 ## 4. Key Architectural Decisions
-1. **Lokal Storage**: Seluruh berkas disimpan di `backend/uploads/` terpisah per folder entitas.
+1. **Cloudinary Storage**: Berkas diunggah ke Cloudinary pada folder `pbjr_apps/<entitas>/<kategori>` dengan struktur setara direktori lokal lama. Nilai tersimpan di DB berupa optimized secure URL. Path `/uploads/...` lama tetap dilayani untuk data legacy.
 2. **Standard Error**: Menggunakan `appError(message, statusCode)` secara konsisten.
 3. **Manual Credentials Blast**: Hasil aktivasi akun mengembalikan password sementara pada payload response API untuk diblast secara manual oleh Admin.

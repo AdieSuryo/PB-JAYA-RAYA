@@ -16,17 +16,7 @@ import {
   parseCoachWorkbook,
   validateCoachImportRows,
 } from "./coach.importer.js";
-
-const COACH_FILE_PATHS = {
-  foto: "/uploads/pelatih/foto",
-  fileSertifikasiKota: "/uploads/pelatih/sertifikasi",
-  fileSertifikasiProvinsi: "/uploads/pelatih/sertifikasi",
-  fileSertifikasiNasional: "/uploads/pelatih/sertifikasi",
-  fileSertifikasiBwf1: "/uploads/pelatih/sertifikasi",
-  fileSertifikasiBwf2: "/uploads/pelatih/sertifikasi",
-  fileSertifikasiSarjanaOlahraga: "/uploads/pelatih/sertifikasi",
-  fileSertifikasiMasterOlahraga: "/uploads/pelatih/sertifikasi",
-};
+import { uploadFilesToCloudinary } from "../../utils/fileUpload.js";
 
 const normalizeSektor = (value) => {
   let parsed = value;
@@ -54,12 +44,11 @@ const assertSektorExists = async (sektorList) => {
   return sektors;
 };
 
-const buildFilePaths = (files = {}, existing = null) => {
+const buildFilePaths = async (files = {}, existing = null) => {
+  const uploaded = await uploadFilesToCloudinary(files, "pelatih");
+
   return COACH_FILE_FIELDS.reduce((acc, field) => {
-    const picked = files[field]?.[0];
-    acc[field] = picked
-      ? `${COACH_FILE_PATHS[field]}/${picked.filename}`
-      : existing?.[field] ?? null;
+    acc[field] = uploaded[field] ?? existing?.[field] ?? null;
     return acc;
   }, {});
 };
@@ -83,7 +72,7 @@ export const addCoach = async (data, userUid, files) => {
   const sektorList = normalizeSektor(data.uidSektor);
   await assertSektorExists(sektorList);
 
-  const filePaths = buildFilePaths(files);
+  const filePaths = await buildFilePaths(files);
   const rolePelatih = await setJenisFromSektor(sektorList);
 
   const { uidSektor: _uidSektor, ...payload } = data;
@@ -110,7 +99,7 @@ export const editCoach = async (id, data, userUid, files) => {
     ? await setJenisFromSektor(sektorList)
     : null;
 
-  const filePaths = buildFilePaths(files, existing);
+  const filePaths = await buildFilePaths(files, existing);
   const { uidSektor: _uidSektor, ...payload } = data;
 
   return updateCoach(
@@ -191,8 +180,9 @@ export const importExcelCoaches = async (file, userUid, { dryRun }) => {
   for (const row of validRows) {
     const sektorList = row.data.uidSektor;
     const rolePelatih = await setJenisFromSektor(sektorList);
+    const filePaths = await buildFilePaths();
     const { uidSektor: _uidSektor, ...payload } = row.data;
-    await createCoach(payload, userUid, buildFilePaths(), rolePelatih, sektorList);
+    await createCoach(payload, userUid, filePaths, rolePelatih, sektorList);
     created += 1;
   }
 

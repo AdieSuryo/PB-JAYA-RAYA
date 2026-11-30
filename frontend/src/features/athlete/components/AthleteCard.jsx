@@ -65,24 +65,20 @@ export default function AthleteCard({
       {/* Identitas */}
       <div className="flex flex-col grow min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-semibold text-lg md:text-xl text-ink truncate">
+          <span className="font-semibold text-base sm:text-lg md:text-xl text-ink truncate">
             {athlete.namaLengkap || "-"}
           </span>
-          {/* {incomplete && (
-            <span className="shrink-0 bg-[#ffdad6] px-2 py-0.5 rounded-sm font-medium text-xs text-[#93000a]">
-              Incomplete
-            </span>
-          )} */}
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap text-sm font-semibold text-muted">
-          <span>{athlete.idPbsi || "-"}</span>
-          <span className="w-1 h-1 rounded-full bg-[#926f6a]" />
-          <span>{athlete.provinsi || "-"}</span>
+        {/* Subtitle diperkecil di mobile */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 text-[11px] sm:text-sm font-semibold text-muted min-w-0 mt-0.5">
+          <span className="shrink-0">{athlete.idPbsi || "-"}</span>
+          <span className="w-1 h-1 rounded-full bg-[#926f6a] shrink-0" />
+          <span className="truncate">{athlete.provinsi || "-"}</span>
         </div>
 
         {incomplete && (
-          <span className="pt-1 font-medium text-xs text-[#ba1a1a]">
+          <span className="pt-1 font-medium text-[11px] sm:text-xs text-[#ba1a1a]">
             *belum melengkapi dokumen
           </span>
         )}

@@ -13,10 +13,11 @@ import {
   parseOfficialWorkbook,
   validateOfficialImportRows,
 } from "./official.importer.js";
+import { uploadFilesToCloudinary } from "../../utils/fileUpload.js";
 
-const buildFotoPath = (file, existing = null) => {
-  if (file) return `/uploads/official/foto/${file.filename}`;
-  return existing?.foto ?? null;
+const buildFotoPath = async (file, existing = null) => {
+  const uploaded = await uploadFilesToCloudinary(file, "official");
+  return uploaded.foto ?? existing?.foto ?? null;
 };
 
 export const addOfficial = async (data, userUid, file) => {
@@ -25,7 +26,7 @@ export const addOfficial = async (data, userUid, file) => {
     throw appError("Official dengan NIK tersebut sudah terdaftar", 409);
   }
 
-  const dataOfficial = await createOfficial(data, userUid, buildFotoPath(file));
+  const dataOfficial = await createOfficial(data, userUid, await buildFotoPath(file));
   return dataOfficial;
 };
 
@@ -50,7 +51,7 @@ export const editDataOfficial = async (id, data, userUid, file) => {
     }
   }
 
-  return updateOfficial(id, data, userUid, buildFotoPath(file, existing));
+  return updateOfficial(id, data, userUid, await buildFotoPath(file, existing));
 };
 
 export const importExcelOfficials = async (file, userUid, { dryRun }) => {

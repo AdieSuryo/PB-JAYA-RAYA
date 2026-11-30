@@ -14,6 +14,7 @@ import userRoutes from "./modules/user-management/user-management.routes.js";
 import competitionRoutes from "./modules/competition/competition.routes.js";
 import matchReportRoutes from "./modules/match-report/match-report.routes.js";
 import eventReportRoutes from "./modules/event-report/event-report.routes.js";
+import physicalTestRoutes from "./modules/physical-test/physical-test.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 
 dotenv.config();
@@ -31,7 +32,8 @@ app.use(
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(process.env.COOKIE_SECRET));
 
-// static files for local uploads
+// Legacy local uploads (deprecated): hanya untuk data lama yang masih
+// menyimpan path /uploads/... di database. Upload baru memakai Cloudinary.
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
 connectDB();
@@ -47,6 +49,7 @@ app.use("/sektor", sektorRoutes);
 app.use("/competition", competitionRoutes);
 app.use("/match-report", matchReportRoutes);
 app.use("/event-report", eventReportRoutes);
+app.use("/physical-test", physicalTestRoutes);
 
 // error handler
 app.use(errorHandler);
